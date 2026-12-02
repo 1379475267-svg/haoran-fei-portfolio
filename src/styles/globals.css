@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: only light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --tone-ink: #090816;

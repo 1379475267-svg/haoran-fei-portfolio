@@ -20,6 +20,7 @@ import "./styles/v3-nightflight-controls.css";
 import "./styles/v3-nightflight-archive.css";
 import "./styles/v3-mobile-motion.css";
 import "./styles/v3-music-toggle.css";
+import "./styles/v3-open-source.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

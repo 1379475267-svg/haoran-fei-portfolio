@@ -3,8 +3,12 @@ import { VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import V3BrandLogo from "./V3BrandLogo";
 import { HOME_HEART_MOTION, V3_BACKGROUND_TRACK } from "./V3MusicTrack";
+import useV3CompactScreen from "./useV3CompactScreen";
 
 const IS_HOME_HEART = V3_BACKGROUND_TRACK.id === "home-heart";
+const IS_MOUNTAIN = V3_BACKGROUND_TRACK.id === "the-mountain";
+const IS_MUSIC_SYNC = IS_HOME_HEART || IS_MOUNTAIN;
+const CUES = IS_MOUNTAIN ? { wake: 0.16, sweepStart: 0.60, sweepEnd: 1.04, gatherStart: 0.60, gatherAccent: 1.10, gatherEnd: 1.50 } : HOME_HEART_MOTION;
 
 const {
   duration: OPENING_DURATION,
@@ -20,6 +24,9 @@ const AUDIO_STALL_TIMEOUT = 400;
 const GEOMETRY_SAMPLE_INTERVAL = 1000 / 30;
 // V3Nav's reveal takes 0.7 s; the extra frame margin covers its React commit.
 const HEADER_REVEAL_SETTLE_TIME = 0.8;
+const FLIGHT_PREPARE_TIME = LOGO_FLIGHT_START - 0.2;
+const FLIGHT_CLOCK_SAMPLE_INTERVAL = 100;
+const FLIGHT_CLOCK_TOLERANCE = 50;
 
 function smoothstep(value: number) {
   const progress = Math.min(Math.max(value, 0), 1);
@@ -36,7 +43,11 @@ interface V3OpeningSequenceProps {
 
 export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3OpeningSequenceProps) {
   const reduceMotion = Boolean(useReducedMotion());
+  const compactScreen = useV3CompactScreen();
+  const nativeFlightAvailable = compactScreen && !reduceMotion && typeof Element !== "undefined"
+    && typeof Element.prototype.animate === "function";
   const [phase, setPhase] = useState<"idle" | "waiting" | "playing">("idle");
+  const [flightPrepared, setFlightPrepared] = useState(false);
   const [soundUnavailable, setSoundUnavailable] = useState(false);
   const startedRef = useRef(false);
   const revealedRef = useRef(false);
@@ -56,6 +67,9 @@ export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3O
   const navLogoRef = useRef<SVGSVGElement | null>(null);
   const lastGeometrySampleRef = useRef(0);
   const landingMeasuredRef = useRef(false);
+  const flightPreparedRef = useRef(false);
+  const flightAnimationRef = useRef<Animation | null>(null);
+  const lastFlightClockSampleRef = useRef(0);
   const soundButtonRef = useRef<HTMLButtonElement>(null);
   const skipButtonRef = useRef<HTMLButtonElement>(null);
   const clock = useMotionValue(0);
@@ -74,42 +88,63 @@ export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3O
   const logoY = useTransform(() => targetY.get() * flightProgress.get());
   // The mark settles in the centre before travelling; its scale arrives with its position.
   const logoScale = useTransform(() => {
-    if (!IS_HOME_HEART) return 1 + (targetScale.get() - 1) * flightProgress.get();
-    const gather = smoothstep((clock.get() - HOME_HEART_MOTION.gatherEnd) / (LOGO_FLIGHT_START - HOME_HEART_MOTION.gatherEnd));
+    if (!IS_MUSIC_SYNC) return 1 + (targetScale.get() - 1) * flightProgress.get();
+    const gather = smoothstep((clock.get() - CUES.gatherEnd) / (LOGO_FLIGHT_START - CUES.gatherEnd));
     return 1 - 0.09 * gather + (targetScale.get() - 0.91) * flightProgress.get();
   });
   const moonOpacity = useTransform(clock,
-    IS_HOME_HEART ? [0, HOME_HEART_MOTION.wake, 0.4, LOGO_FLIGHT_START, LOGO_FLIGHT_END] : [3.6, LOGO_FLIGHT_END],
-    IS_HOME_HEART ? [0.78, 1, 0.88, 0.88, 0] : [1, 0]);
+    IS_MUSIC_SYNC ? [0, CUES.wake, 0.4, LOGO_FLIGHT_START, LOGO_FLIGHT_END] : [3.6, LOGO_FLIGHT_END],
+    IS_MUSIC_SYNC ? [0.78, 1, 0.88, 0.88, 0] : [1, 0]);
+  const compactMoonOpacity = useTransform(clock,
+    [FLIGHT_PREPARE_TIME - 0.25, FLIGHT_PREPARE_TIME], [1, 0]);
   const baseOpacity = useTransform(clock,
-    IS_HOME_HEART ? [0, 0.34, HOME_HEART_MOTION.gatherStart, 2.20, HOME_HEART_MOTION.gatherEnd]
+    IS_MUSIC_SYNC ? [0, 0.34, CUES.gatherStart, CUES.gatherEnd - 0.21, CUES.gatherEnd]
       : [0, 0.24, 1.7, 3.45, LOGO_FLIGHT_END],
-    IS_HOME_HEART ? [0.92, 0.17, 0.17, 0.17, 1] : [0.9, 0.16, 0.22, 0.22, 1]);
+    IS_MUSIC_SYNC ? [0.92, 0.17, 0.17, 0.17, 1] : [0.9, 0.16, 0.22, 0.22, 1]);
   const baseBrightness = useTransform(clock,
-    IS_HOME_HEART ? [HOME_HEART_MOTION.gatherEnd, LOGO_FLIGHT_END] : [3.45, LOGO_FLIGHT_END],
+    IS_MUSIC_SYNC ? [CUES.gatherEnd, LOGO_FLIGHT_END] : [3.45, LOGO_FLIGHT_END],
     ["brightness(1.22)", "brightness(1)"]);
   const gatherOpacity = useTransform(clock,
-    IS_HOME_HEART ? [0, 2.41, 2.66] : [3.45, LOGO_FLIGHT_END],
-    IS_HOME_HEART ? [1, 1, 0] : [1, 0]);
+    IS_MUSIC_SYNC ? [0, CUES.gatherEnd, CUES.gatherEnd + 0.25] : [3.45, LOGO_FLIGHT_END],
+    IS_MUSIC_SYNC ? [1, 1, 0] : [1, 0]);
   // No separately running SVG animation: every stroke follows the same media clock.
   const drawClock = useTransform(clock,
-    [HOME_HEART_MOTION.gatherStart, HOME_HEART_MOTION.gatherAccent, HOME_HEART_MOTION.gatherEnd],
+    [CUES.gatherStart, CUES.gatherAccent, CUES.gatherEnd],
     [0, 0.8, 1.54]);
-  const copyOpacity = useTransform(clock, IS_HOME_HEART ? [0, 0.28] : [0, 1.38, 2.35], IS_HOME_HEART ? [1, 0] : [1, 1, 0]);
+  const copyOpacity = useTransform(clock, IS_MUSIC_SYNC ? [0, 0.28] : [0, 1.38, 2.35], IS_MUSIC_SYNC ? [1, 0] : [1, 1, 0]);
   const lightOpacity = useTransform(clock,
-    IS_HOME_HEART ? [0.56, HOME_HEART_MOTION.sweepStart, 1.12, HOME_HEART_MOTION.sweepEnd] : [0, 0.4, 1.68, 2.15],
-    IS_HOME_HEART ? [0, 0.72, 0.55, 0] : [0, 0.7, 0.7, 0]);
+    IS_MUSIC_SYNC ? [CUES.sweepStart - 0.13, CUES.sweepStart, CUES.sweepEnd - 0.17, CUES.sweepEnd] : [0, 0.4, 1.68, 2.15],
+    IS_MUSIC_SYNC ? [0, 0.72, 0.55, 0] : [0, 0.7, 0.7, 0]);
   const lightMask = useTransform(clock, (time) => {
-    const progress = IS_HOME_HEART
-      ? (time - 0.56) / (HOME_HEART_MOTION.sweepEnd - 0.56) : time / 2.05;
+    const progress = IS_MUSIC_SYNC
+      ? (time - (CUES.sweepStart - 0.13)) / (CUES.sweepEnd - (CUES.sweepStart - 0.13)) : time / 2.05;
     const position = -35 + smoothstep(progress) * 180;
     return `linear-gradient(115deg, transparent ${position - 18}%, #000 ${position}%, transparent ${position + 18}%)`;
   });
   const veilOpacity = useTransform(
     clock,
-    reduceMotion ? [0, REDUCED_OPENING_DURATION] : [0, IS_HOME_HEART ? 4.76 : 4.5, OPENING_DURATION],
+    reduceMotion ? [0, REDUCED_OPENING_DURATION] : [0, IS_MUSIC_SYNC ? OPENING_DURATION - 0.34 : 4.5, OPENING_DURATION],
     reduceMotion ? [1, 0] : [1, 1, 0],
   );
+  // Touch layouts crossfade a cached veil rather than repainting a full-screen
+  // radial mask on every frame. The reveal keeps the same musical interval.
+  const compactVeilOpacity = useTransform(clock,
+    [0, APERTURE_START, APERTURE_END, OPENING_DURATION], [1, 1, 0, 0]);
+
+  const flightTransform = useCallback((atTarget: boolean) => (
+    atTarget
+      ? `translate3d(${targetX.get()}px, ${targetY.get()}px, 0) scale(${targetScale.get()})`
+      : `translate3d(0px, 0px, 0) scale(${IS_MUSIC_SYNC ? 0.91 : 1})`
+  ), [targetScale, targetX, targetY]);
+
+  const retargetNativeFlight = useCallback(() => {
+    const animation = flightAnimationRef.current;
+    if (animation?.effect instanceof KeyframeEffect) {
+      animation.effect.setKeyframes([
+        { transform: flightTransform(false) }, { transform: flightTransform(true) },
+      ]);
+    }
+  }, [flightTransform]);
 
   // The opening moon belongs to the existing artwork's 624 × 624 viewBox.
   const moonX = useTransform(() => anchorX.get() + logoX.get() + logoSize.get() * logoScale.get() * (225 / 624));
@@ -119,13 +154,13 @@ export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3O
   ));
   const apertureMask = useTransform(() => {
     const radius = apertureRadius.get();
-    const feather = IS_HOME_HEART && radius > 0 ? 28 : 2;
+    const feather = IS_MUSIC_SYNC && radius > 0 ? 28 : 2;
     return `radial-gradient(circle at ${moonX.get().toFixed(1)}px ${moonY.get().toFixed(1)}px, transparent ${radius.toFixed(1)}px, #000 ${(radius + feather).toFixed(1)}px)`;
   });
   const apertureSize = useTransform(apertureRadius, (radius) => `${radius * 2}px`);
   const apertureOpacity = useTransform(clock,
-    IS_HOME_HEART ? [APERTURE_START, 3.48, 4.3, APERTURE_END] : [APERTURE_START, 3.34, 4.2, APERTURE_END],
-    IS_HOME_HEART ? [0, 0.22, 0.10, 0] : [0, 0.42, 0.18, 0]);
+    IS_MOUNTAIN ? [APERTURE_START, 2.35, 2.9, APERTURE_END] : IS_MUSIC_SYNC ? [APERTURE_START, 3.48, 4.3, APERTURE_END] : [APERTURE_START, 3.34, 4.2, APERTURE_END],
+    IS_MUSIC_SYNC ? [0, 0.22, 0.10, 0] : [0, 0.42, 0.18, 0]);
 
   const syncTargetGeometry = useCallback(() => {
     if (!navLogoRef.current?.isConnected) {
@@ -138,7 +173,8 @@ export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3O
     targetY.set(destinationY - anchorY.get());
     targetScale.set(navBounds && logoSize.get() ? navBounds.width / logoSize.get() : 0.18);
     lastGeometrySampleRef.current = performance.now();
-  }, [anchorX, anchorY, logoSize, targetScale, targetX, targetY]);
+    retargetNativeFlight();
+  }, [anchorX, anchorY, logoSize, retargetNativeFlight, targetScale, targetX, targetY]);
 
   const syncGeometry = useCallback(() => {
     const anchor = anchorRef.current?.getBoundingClientRect();
@@ -183,13 +219,17 @@ export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3O
     const audioTime = audio && Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
     audioRef.current = reduceMotion ? null : audio;
     // Home's cues refer to the MP3 itself, including time elapsed while play() resolves.
-    audioStartTimeRef.current = IS_HOME_HEART ? 0 : audioTime;
+    audioStartTimeRef.current = IS_MUSIC_SYNC ? 0 : audioTime;
     lastAudioTimeRef.current = audioTime;
     lastAudioProgressRef.current = now;
     wallAnchorRef.current = now;
     wallElapsedRef.current = 0;
     elapsedRef.current = 0;
     landingMeasuredRef.current = false;
+    flightPreparedRef.current = false;
+    flightAnimationRef.current?.cancel();
+    flightAnimationRef.current = null;
+    setFlightPrepared(false);
     syncGeometry();
     clock.set(0);
     setPhase("playing");
@@ -248,11 +288,40 @@ export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3O
     }
     elapsed = Math.max(elapsedRef.current, elapsed, 0);
     elapsedRef.current = elapsed;
+    // Flatten the ornamental SVG layers before travel, leaving a static mark
+    // that the browser can cache while animating only its transform.
+    if (compactScreen && !reduceMotion && elapsed >= FLIGHT_PREPARE_TIME && !flightPreparedRef.current) {
+      flightPreparedRef.current = true;
+      setFlightPrepared(true);
+    }
+    if (nativeFlightAvailable && !reduceMotion && elapsed >= LOGO_FLIGHT_START) {
+      const frame = frameRef.current;
+      const expectedTime = Math.min(elapsed - LOGO_FLIGHT_START, LOGO_FLIGHT_END - LOGO_FLIGHT_START) * 1000;
+      if (frame && !flightAnimationRef.current) {
+        syncTargetGeometry();
+        const animation = frame.animate([
+          { transform: flightTransform(false) }, { transform: flightTransform(true) },
+        ], {
+          duration: (LOGO_FLIGHT_END - LOGO_FLIGHT_START) * 1000,
+          // Linear Bezier x coordinates make this the original smoothstep.
+          easing: "cubic-bezier(0.3333333333, 0, 0.6666666667, 1)",
+          fill: "forwards",
+        });
+        animation.currentTime = expectedTime;
+        flightAnimationRef.current = animation;
+        lastFlightClockSampleRef.current = now;
+      } else if (flightAnimationRef.current && now - lastFlightClockSampleRef.current >= FLIGHT_CLOCK_SAMPLE_INTERVAL) {
+        const animation = flightAnimationRef.current;
+        if (typeof animation.currentTime === "number"
+          && Math.abs(animation.currentTime - expectedTime) > FLIGHT_CLOCK_TOLERANCE) animation.currentTime = expectedTime;
+        lastFlightClockSampleRef.current = now;
+      }
+    }
     // Source size stays fixed throughout the flight. Only the header's short
     // reveal changes its target, so don't force layout reads every media frame.
     const headerIsRevealing = elapsed >= CONTENT_REVEAL_TIME
       && elapsed <= CONTENT_REVEAL_TIME + HEADER_REVEAL_SETTLE_TIME;
-    if (!reduceMotion && headerIsRevealing
+    if (!reduceMotion && !compactScreen && headerIsRevealing
       && now - lastGeometrySampleRef.current >= GEOMETRY_SAMPLE_INTERVAL) {
       syncTargetGeometry();
     }
@@ -267,12 +336,13 @@ export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3O
       if (!reduceMotion) syncTargetGeometry();
       finish("natural");
     }
-  }, [clock, finish, openingDuration, reduceMotion, reveal, syncTargetGeometry]);
+  }, [clock, compactScreen, finish, flightTransform, nativeFlightAvailable, openingDuration, reduceMotion, reveal, syncTargetGeometry]);
 
   useEffect(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      flightAnimationRef.current?.cancel();
       if (waitingTimeoutRef.current !== null) window.clearTimeout(waitingTimeoutRef.current);
     };
   }, []);
@@ -312,8 +382,11 @@ export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3O
   return (
     <div
       className="v3-opening v3-opening--manifold"
-      data-choreography={IS_HOME_HEART ? "home-heart" : undefined}
+      data-choreography={IS_MOUNTAIN ? "the-mountain" : IS_HOME_HEART ? "home-heart" : undefined}
       data-phase={phase}
+      data-mobile-flight={compactScreen || undefined}
+      data-flight-prepared={flightPrepared || undefined}
+      data-flight-driver={nativeFlightAvailable ? "native-transform" : "motion"}
       data-reduced-motion={reduceMotion || undefined}
       role="dialog"
       aria-modal="true"
@@ -329,49 +402,54 @@ export default function V3OpeningSequence({ onComplete, onReveal, onStart }: V3O
         aria-hidden="true"
         initial={false}
         style={{
-          opacity: phase === "playing" ? veilOpacity : 1,
-          WebkitMaskImage: reduceMotion || phase !== "playing" ? undefined : apertureMask,
-          maskImage: reduceMotion || phase !== "playing" ? undefined : apertureMask,
+          opacity: phase === "playing" ? (compactScreen && !reduceMotion ? compactVeilOpacity : veilOpacity) : 1,
+          WebkitMaskImage: compactScreen || reduceMotion || phase !== "playing" ? undefined : apertureMask,
+          maskImage: compactScreen || reduceMotion || phase !== "playing" ? undefined : apertureMask,
         }}
       />
-      <motion.span
+      {!compactScreen && <motion.span
         className="v3-opening-aperture"
         aria-hidden="true"
         initial={false}
         style={{ top: moonY, left: moonX, width: apertureSize, height: apertureSize, opacity: reduceMotion || phase !== "playing" ? 0 : apertureOpacity }}
-      />
+      />}
       <div ref={anchorRef} className="v3-opening-anchor" aria-hidden="true">
         <motion.span
           ref={frameRef}
           className="v3-opening-logo-frame"
           initial={false}
           style={{
-            x: phase === "playing" ? logoX : 0,
-            y: phase === "playing" ? logoY : 0,
-            scale: phase === "playing" ? logoScale : 1,
+            ...(nativeFlightAvailable && flightPrepared ? {
+              transform: flightTransform(false),
+            } : {
+              x: phase === "playing" ? logoX : 0,
+              y: phase === "playing" ? logoY : 0,
+              scale: phase === "playing" ? logoScale : 1,
+            }),
             opacity: phase === "playing" && reduceMotion ? veilOpacity : 1,
-            "--opening-moon-opacity": phase === "playing" ? moonOpacity : 1,
-          } as MotionStyle}
+            "--opening-moon-opacity": compactScreen && flightPrepared ? undefined
+              : phase === "playing" ? (compactScreen ? compactMoonOpacity : moonOpacity) : 1,
+          } as MotionStyle & { "--opening-moon-opacity"?: number | typeof moonOpacity }}
         >
           <motion.span className="v3-opening-mark-base" initial={false} style={{
             opacity: phase === "playing" && !reduceMotion ? baseOpacity : 0.92,
-            filter: phase === "playing" && !reduceMotion ? baseBrightness : "brightness(1.22)",
+            filter: compactScreen ? "none" : phase === "playing" && !reduceMotion ? baseBrightness : "brightness(1.22)",
           }}>
-            <V3BrandLogo animationMode="static" openingMoon className="v3-brand-logo--opening" decorative />
+            <V3BrandLogo animationMode="static" openingMoon={!(compactScreen && flightPrepared)} className="v3-brand-logo--opening" decorative />
           </motion.span>
-          {phase === "playing" && !reduceMotion ? (
+          {phase === "playing" && !reduceMotion && !(compactScreen && flightPrepared) ? (
             <motion.span className="v3-opening-mark-gather" initial={false} style={{ opacity: gatherOpacity }}>
-              <V3BrandLogo animationMode="draw" drawTimeline={IS_HOME_HEART ? drawClock : undefined}
+              <V3BrandLogo animationMode="draw" drawTimeline={IS_MUSIC_SYNC ? drawClock : undefined}
                 openingMoon className="v3-brand-logo--opening" decorative />
             </motion.span>
           ) : null}
-          <motion.span
+          {!(compactScreen && flightPrepared) && <motion.span
             className="v3-opening-light-pass"
             initial={false}
             style={{ opacity: phase === "playing" && !reduceMotion ? lightOpacity : 0, WebkitMaskImage: lightMask, maskImage: lightMask }}
           >
             <V3BrandLogo animationMode="static" className="v3-brand-logo--opening" decorative />
-          </motion.span>
+          </motion.span>}
         </motion.span>
       </div>
       <motion.button ref={soundButtonRef} className="v3-opening-sound-entry" type="button" initial={false}

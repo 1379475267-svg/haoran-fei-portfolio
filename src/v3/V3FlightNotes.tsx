@@ -6,7 +6,7 @@ import { useV3Language } from "./V3Language";
 const copy = {
   zh: {
     chapter: "01 / 感知与飞行",
-    title: "从走廊开始。",
+    title: "飞行记录",
     introduction: "一段飞行，背后是一整个闭环。",
     project: "Nonconvex α · 学生团队研发",
     views: "选择项目影像",
@@ -14,18 +14,18 @@ const copy = {
     perception: "感知画面",
     sceneAlt: "无人机在有树木的走廊中飞行，裁剪后的画面只保留真实场景",
     perceptionAlt: "项目原始画面：右侧是无人机飞行，左侧是彩色建图和黑白深度视图",
-    sceneCaption: "走廊中的导航片段 · 裁剪自现有项目影像，循环播放。",
-    perceptionCaption: "同一段影像的记录帧 · 左侧保留建图与深度视图，供观察系统感知。",
+    sceneCaption: "走廊导航实飞片段。",
+    perceptionCaption: "同段影像的建图与深度视图。",
     archiveLabel: "项目影像 / 记录帧",
     recordedLabel: "记录影像 / 4.6 秒",
     pause: "暂停片段",
     play: "播放片段",
     problem: "问题",
     problemText: "如何保留厂家基线，同时逐步迭代真实无人机的定位、规划与控制？",
-    decision: "取舍",
-    decisionText: "原始备份、稳定主线与实验分支分开保存。让感知、轨迹规划与 PX4 控制在可追溯的配置下连接起来。",
+    decision: "工程管理",
+    decisionText: "分开保存厂家基线、稳定主线和实验分支，记录配置与测试结果。",
     status: "当前进度",
-    statusText: "团队在研。按仿真、拆桨与受控实飞分阶段验证；当前配置面向这套实机。",
+    statusText: "团队在研，按仿真、拆桨和受控实飞分阶段验证；配置仅适用于当前实机。",
     focus: "这份记录关注团队系统与实验流程。",
     next: "下一次实验",
     nextText: "继续验证链路，记录每次配置变化、实验现象与下一步调整。",
@@ -34,7 +34,7 @@ const copy = {
   },
   en: {
     chapter: "01 / SENSE & FLY",
-    title: "Start with a corridor.",
+    title: "Flight notes",
     introduction: "A short flight. A complete loop behind it.",
     project: "Nonconvex α · Student team R&D",
     views: "Choose project footage",
@@ -42,18 +42,18 @@ const copy = {
     perception: "Perception frame",
     sceneAlt: "A drone flying through a tree-lined corridor, cropped to show the real scene",
     perceptionAlt: "Original project footage: the drone on the right, mapping and depth views on the left",
-    sceneCaption: "Corridor navigation · A cropped loop from the existing project footage.",
-    perceptionCaption: "A recorded frame from the same footage · Mapping and depth views remain visible on the left.",
+    sceneCaption: "Corridor navigation flight footage.",
+    perceptionCaption: "Mapping and depth views from the same footage.",
     archiveLabel: "PROJECT FOOTAGE / STILL FRAME",
     recordedLabel: "RECORDED FOOTAGE / 4.6 SECONDS",
     pause: "Pause clip",
     play: "Play clip",
     problem: "Question",
     problemText: "How do we preserve the vendor baseline while extending a real drone's localization, planning, and control?",
-    decision: "Decision",
-    decisionText: "Keep raw backups, stable main, and experiments separate. Connect sensing, trajectory planning, and PX4 control through traceable configuration.",
+    decision: "Engineering",
+    decisionText: "Keep the vendor baseline, stable main and experiments separate, with configuration and test records.",
     status: "Current stage",
-    statusText: "Active team R&D. Simulation, prop-off, and controlled-flight validation proceed in stages; the configuration is specific to this hardware.",
+    statusText: "Team R&D with staged simulation, prop-off and controlled-flight validation. Configuration is hardware-specific.",
     focus: "These notes focus on the team's system and experimental process.",
     next: "Next experiment",
     nextText: "Continue validating the chain, recording configuration changes, observations, and the next adjustment.",
@@ -124,7 +124,6 @@ export default function V3FlightNotes() {
           </div>
           <div className="nf-flight-title-row">
             <h2 id="nf-flight-title">{text.title}</h2>
-            <p>{text.introduction}</p>
           </div>
         </header>
 
@@ -175,11 +174,9 @@ export default function V3FlightNotes() {
           <div className="nf-flight-record">
             <p className="nf-flight-project">{text.project}</p>
             <dl className="nf-flight-decisions">
-              <div><dt>{text.problem}</dt><dd>{text.problemText}</dd></div>
               <div><dt>{text.decision}</dt><dd>{text.decisionText}</dd></div>
               <div><dt>{text.status}</dt><dd>{text.statusText}</dd></div>
             </dl>
-            <p className="nf-flight-attribution">{text.focus}</p>
             <a className="nf-flight-github" href="https://github.com/1379475267-svg/nonconvex-alpha-standard"
               target="_blank" rel="noreferrer">
               {text.github}<ArrowUpRight aria-hidden="true" />
@@ -191,10 +188,6 @@ export default function V3FlightNotes() {
           <div className="nf-flight-stack">
             <span>{text.stack}</span>
             <p>Mid-360 / Faster-LIO / Diff-Planner / PX4</p>
-          </div>
-          <div className="nf-flight-next">
-            <span>{text.next}</span>
-            <p>{text.nextText}</p>
           </div>
         </div>
       </div>

@@ -10,7 +10,6 @@
  */
 
 :root {
-  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -6850,7 +6849,6 @@ body {
   --color-signal-faint: var(--v3-signal-mint-faint-on-dark);
   --color-signal-ink: var(--v3-surface-carbon);
   --color-positive: var(--v3-signal-mint-on-dark);
-  color-scheme: dark;
 }
 
 .v3-reel,
@@ -6881,7 +6879,6 @@ body {
   --color-signal-soft: var(--v3-signal-mint-soft-on-light);
   --color-signal-faint: var(--v3-signal-mint-faint-on-light);
   --color-signal-ink: var(--v3-surface-paper);
-  color-scheme: light;
 }
 
 .v3-hero {
@@ -7548,7 +7545,6 @@ body {
   border-top: var(--space-xs) solid var(--v3-surface-dark-edge);
   background: var(--v3-surface-graphite);
   color: var(--color-body);
-  color-scheme: dark;
 }
 
 .v3-journey-inner {

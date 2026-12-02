@@ -9,7 +9,7 @@
  */
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }

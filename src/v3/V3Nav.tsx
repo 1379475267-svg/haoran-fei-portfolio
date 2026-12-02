@@ -10,6 +10,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import V3BrandLogo from "./V3BrandLogo";
 import V3MusicControl, { type V3MusicControlHandle } from "./V3MusicControl";
 import { useV3Language } from "./V3Language";
+import useV3CompactScreen from "./useV3CompactScreen";
 
 const sectionTargets = [
   { id: "home", href: "#home" },
@@ -21,7 +22,9 @@ const sectionTargets = [
   { id: "about", href: "#about" },
   { id: "capabilities", href: "#capabilities" },
   { id: "projects", href: "#projects" },
+  { id: "open-source", href: "#open-source" },
   { id: "journey", href: "#journey" },
+  { id: "thoughts", href: "#thoughts" },
   { id: "contact", href: "#contact" },
 ] as const;
 
@@ -43,6 +46,7 @@ interface V3NavProps {
 
 export default function V3Nav({ ready, musicControlRef }: V3NavProps) {
   const reduceMotion = useReducedMotion();
+  const compactScreen = useV3CompactScreen();
   const { scrollYProgress } = useScroll();
   const { language, setLanguage, t } = useV3Language();
   const [activeSection, setActiveSection] = useState<SectionId>(
@@ -57,8 +61,9 @@ export default function V3Nav({ ready, musicControlRef }: V3NavProps) {
   const activeHref = sectionTargets.find((target) => target.id === activeSection)?.href ?? "#home";
   const links = [
     { label: t.nav.about, href: "#about", index: "01", sections: ["about", "capabilities"] },
-    { label: t.nav.projects, href: "#project-reel", index: "02", sections: ["project-reel", "nightflight-sense", "nightflight-play", "nightflight-build", "flight-notes", "projects"] },
+    { label: t.nav.projects, href: "#project-reel", index: "02", sections: ["project-reel", "nightflight-sense", "nightflight-play", "nightflight-build", "flight-notes", "projects", "open-source"] },
     { label: t.nav.journey, href: "#journey", index: "03", sections: ["journey"] },
+    { label: language === "zh" ? "思考" : "Notes", href: "#thoughts", index: "04", sections: ["thoughts"] },
   ];
   const activeLabel = activeHref === "#home"
     ? (language === "zh" ? "首页" : "Home")
@@ -66,7 +71,7 @@ export default function V3Nav({ ready, musicControlRef }: V3NavProps) {
         ? t.nav.contact
         : links.find((link) => link.sections.includes(activeSection))?.label ?? t.nav.projects;
 
-  const navigationSurface = ["project-reel", "nightflight-sense", "nightflight-build", "projects"].includes(activeSection)
+  const navigationSurface = ["project-reel", "nightflight-sense", "nightflight-build", "projects", "thoughts"].includes(activeSection)
     ? "light"
     : "dark";
 
@@ -240,8 +245,8 @@ export default function V3Nav({ ready, musicControlRef }: V3NavProps) {
       data-floating={navFloating || undefined}
       data-compact={mobileCompact || undefined}
       data-mobile-menu-open={mobileMenuOpen || undefined}
-      initial={reduceMotion ? false : { opacity: 0, y: -18 }}
-      animate={ready || reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+      initial={reduceMotion ? false : { opacity: 0, y: compactScreen ? 0 : -18 }}
+      animate={ready || reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: compactScreen ? 0 : -18 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="v3-nav">

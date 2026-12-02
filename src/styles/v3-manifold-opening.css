@@ -68,6 +68,19 @@
 
 .v3-opening--manifold[data-phase="playing"] .v3-opening-mark-base .v3-brand-logo__moon-halo { animation: none; }
 
+/* Only transform and opacity remain live during the compact handoff. */
+.v3-opening--manifold[data-mobile-flight="true"] .v3-opening-veil {
+  -webkit-mask-image: none;
+  mask-image: none;
+  will-change: opacity;
+}
+.v3-opening--manifold[data-mobile-flight="true"] .v3-opening-logo-frame {
+  backface-visibility: hidden;
+}
+.v3-opening--manifold[data-mobile-flight="true"][data-flight-prepared="true"] .v3-opening-mark-base {
+  contain: layout style;
+}
+
 .v3-opening--manifold .v3-opening-copy {
   position: absolute;
   z-index: 2;

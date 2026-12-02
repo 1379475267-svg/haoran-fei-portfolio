@@ -329,7 +329,7 @@ function ProjectCard({
         openDemo: "打开在线体验",
         problem: "问题",
         decision: "技术决策",
-        outcome: "当前形态 / 约束",
+        outcome: "状态",
       }
     : {
         liveDemo: "Live demo",
@@ -343,7 +343,7 @@ function ProjectCard({
         openDemo: "Open live demo",
         problem: "Problem",
         decision: "Technical decision",
-        outcome: "Current form / constraint",
+        outcome: "Status",
       };
   const recognitionLabel = project.recognition
     ? language === "zh"
@@ -353,8 +353,7 @@ function ProjectCard({
   const evidence = projectEvidence[project.id]?.[language];
   const details = evidence
     ? [
-        { label: labels.problem, value: evidence.problem },
-        { label: labels.decision, value: evidence.decision },
+        { label: language === "zh" ? "技术" : "Stack", value: project.tech.join(" / ") },
         { label: labels.outcome, value: evidence.outcome },
       ]
     : project.highlights
@@ -735,12 +734,9 @@ export default function V3Projects() {
             03 / {language === "zh" ? "项目档案" : "PROJECT ARCHIVE"}
           </motion.p>
           <motion.h2 id="projects-title" variants={headingTitleVariants}>
-            <V3RevealTitle key={language} text={language === "zh" ? "持续构建之中。" : "Always in progress."} />
+            <V3RevealTitle key={language} text={language === "zh" ? "全部项目" : "All projects"} />
           </motion.h2>
         </div>
-        <motion.p className="v3-project-heading-note" variants={eyebrowVariants}>
-          {t.projects.intro}
-        </motion.p>
       </motion.div>
       <div className="v3-projects-body">
         <div className="v3-project-browser">
@@ -800,7 +796,6 @@ export default function V3Projects() {
             </ol>
             {!staticLayout ? (
               <div className="v3-project-directory-footer">
-                <p>{labels.browse}</p>
                 <div className="v3-project-stage-controls">
                   <button type="button" onClick={() => selectProject(activeIndex - 1)} disabled={activeIndex === 0} aria-label={labels.previous} aria-controls="project-stage">
                     <ArrowLeft aria-hidden="true" />

@@ -15,7 +15,7 @@ const chapters = [
   { id: "build", word: "BUILD", zh: "日常与工具", en: "Useful tools" },
 ] as const;
 
-export default function V3NightFlightHero({ ready }: { ready: boolean }) {
+export default function V3NightFlightHero({ ready, playbackReady = ready }: { ready: boolean; playbackReady?: boolean }) {
   const { language } = useV3Language();
   const reduced = Boolean(useReducedMotion());
   const compact = useV3CompactScreen();
@@ -31,7 +31,7 @@ export default function V3NightFlightHero({ ready }: { ready: boolean }) {
     if (!video) return;
     let active = true;
     const sync = () => {
-      if (!ready || !inView || !videoReady || paused || reduced || document.visibilityState !== "visible") {
+      if (!playbackReady || !inView || !videoReady || paused || reduced || document.visibilityState !== "visible") {
         video.pause(); setPlaying(false); return;
       }
       void video.play().then(() => { if (active) setPlaying(true); }, () => { if (active) setPlaying(false); });
@@ -39,7 +39,7 @@ export default function V3NightFlightHero({ ready }: { ready: boolean }) {
     sync();
     document.addEventListener("visibilitychange", sync);
     return () => { active = false; video.pause(); document.removeEventListener("visibilitychange", sync); };
-  }, [ready, inView, videoReady, paused, reduced]);
+  }, [playbackReady, inView, videoReady, paused, reduced]);
 
   const reveal = (delay = 0) => ({
     initial: reduced ? false as const : { opacity: 0, y: 18 },
@@ -82,16 +82,15 @@ export default function V3NightFlightHero({ ready }: { ready: boolean }) {
               <span>{language === "zh" ? "真实实验记录" : "FROM THE FIELD"}</span></figcaption>
           </motion.figure>
           <motion.div className="nightflight-hero-editorial" {...(compact ? { initial: false, animate: { opacity: 1, y: 0 } } : reveal(HOME_REVEAL ? 0.72 : 0.3))}>
-            <p className="nightflight-margin-label">SENSE. PLAN. FLY.</p>
-            <p className="nightflight-hero-statement">{language === "zh" ? <>让想法，<br />飞起来。</> : <>Built<br />to move.</>}</p>
-            <p className="nightflight-hero-description">{language === "zh"
-              ? "在自主飞行、音乐与代码之间，把好奇心做成可以体验的作品。"
-              : "Turning curiosity into tangible work, across autonomous flight, music and code."}</p>
+            <p className="nightflight-hero-statement">{language === "zh" ? <>自主飞行<br />音乐与工具</> : <>Autonomous flight.<br />Music & tools.</>}</p>
+            <a className="nightflight-thought-link" href="#thoughts">
+              <span>{language === "zh" ? "读一读我的思考与随笔" : "Read my notes & thoughts"}</span><ArrowUpRight aria-hidden="true" />
+            </a>
             <a className="nightflight-field-link" href="#flight-notes">
-              <span>{language === "zh" ? "走进一次飞行实验" : "Inside a flight experiment"}</span><ArrowUpRight aria-hidden="true" />
+              <span>{language === "zh" ? "飞行记录" : "Flight notes"}</span><ArrowUpRight aria-hidden="true" />
             </a>
             <a className="nightflight-scroll-link" href="#project-reel">
-              <ArrowDown aria-hidden="true" /><span>{language === "zh" ? "向下探索" : "SCROLL TO EXPLORE"}</span>
+              <ArrowDown aria-hidden="true" /><span>{language === "zh" ? "查看作品" : "VIEW WORK"}</span>
             </a>
           </motion.div>
         </div>

@@ -38,8 +38,8 @@ const copy = {
     about: {
       eyebrow: "个人简介 / 当前方向",
       title: "关于我",
-      lead: "我目前专注于自主机器人、嵌入式开发和音乐技术，喜欢把学习过程变成可以展示、复盘并持续改进的真实项目。",
-      priority: "现在最重要的方向是一套真实的激光雷达自主飞行系统：在实践中理解定位、规划、控制、硬件与团队工程记录如何连接起来。",
+      lead: "关注自主无人机、嵌入式系统与音乐工具。",
+      priority: "目前在学生团队中推进激光雷达自主飞行系统。",
       bridgeLabel: "从当前方向到能力框架",
       bridge: "为了把这些方向做成真实可运行的系统，我把学习和开发沉淀为感知、嵌入式、软件与交互之间可复用的工程能力。",
     },
@@ -57,7 +57,7 @@ const copy = {
     projects: {
       eyebrow: "精选项目 / 工程档案",
       title: "项目档案",
-      intro: "这些项目，记录我如何在真实系统、实用工具、音乐与视觉实验之间推进想法。",
+      intro: "项目功能、技术与当前状态。",
       active: "团队研发中",
       personal: "个人项目",
       open: "在 GitHub 查看",
@@ -65,7 +65,7 @@ const copy = {
       detailLabels: ["方向", "构建", "技术"],
     },
     footer: {
-      question: "想聊聊这些项目？",
+      question: "联系我",
       title: "联系我",
       scan: "扫码添加",
       qrAlt: "微信二维码",
@@ -108,8 +108,8 @@ const copy = {
     about: {
       eyebrow: "Profile / current direction",
       title: "About me",
-      lead: "I am currently focused on autonomous robotics, embedded development, and music technology. I like turning the learning process into projects that can be shown, reviewed, and improved over time.",
-      priority: "My current priority is a real LiDAR autonomous-flight stack: understanding how localization, planning, control, hardware, and team documentation connect in practice.",
+      lead: "Working on autonomous drones, embedded systems and music tools.",
+      priority: "I'm currently developing a LiDAR flight system with a student team.",
       bridgeLabel: "From current focus to working capabilities",
       bridge: "To turn these directions into real, working systems, I build reusable engineering capability across sensing, embedded hardware, software, and interaction.",
     },
@@ -127,7 +127,7 @@ const copy = {
     projects: {
       eyebrow: "Selected projects / Engineering archive",
       title: "Project",
-      intro: "Projects that show how I move between physical systems, practical tools, music, and visual experiments.",
+      intro: "Features, technology and current status.",
       active: "Active team R&D",
       personal: "Personal project",
       open: "Open on GitHub",
@@ -135,7 +135,7 @@ const copy = {
       detailLabels: ["Focus", "Build", "Stack"],
     },
     footer: {
-      question: "Have a question about the work?",
+      question: "Contact",
       title: "Contact",
       scan: "Scan to add",
       qrAlt: "WeChat QR code",
@@ -156,26 +156,26 @@ const copy = {
 
 const chineseProjectCopy: Record<string, { longDescription: string; coverLabel: string }> = {
   "deadtime": {
-    "longDescription": "DeadTime v0.1 是一款 Windows 桌面测试版工具，通过英雄联盟官方文档中的 Live Client Data API 读取本机玩家存活状态。确认死亡后切换到已打开的娱乐窗口，在复活前后返回游戏；如果你主动切到其他窗口，会取消自动返回。无畏契约目前仅支持进程识别，真实对局兼容性仍待验证。本项目未获 Riot 官方授权。",
+    "longDescription": "读取英雄联盟玩家状态，在死亡后切换到已有窗口、复活时返回游戏；主动切换窗口会取消自动返回。",
     "coverLabel": "WINDOWS 桌面工具 / v0.1 测试版"
   },
   "docpilot": {
-    "longDescription": "DocPilot 是一款 Windows 本地文档整理工具，可扫描 DOCX、文本型 PDF、PPTX 和 TXT。它依据文件名和提取内容建议项目、类型、版本、名称与目录。每项变更都要先预览，再由你明确确认；若路径仍可用，还可以撤销上一次整理。",
+    "longDescription": "Windows 本地文档整理工具，支持 DOCX、文本型 PDF、PPTX、TXT。预览并确认文件名和目录修改，路径仍可用时可撤销上一次整理。",
     "coverLabel": "WINDOWS 桌面工具 / v0.1"
   },
   "nonconvex-alpha": {
     longDescription:
-      "这是学生团队用于保存出厂基线、逐步扩展真实科研无人机的工程工作区。目前系统以 Jetson Orin NX 为计算平台，结合 Livox Mid-360、Faster-LIO 定位建图、Diff-Planner 局部轨迹规划与 PX4 飞控。",
+      "学生团队研发的激光雷达自主飞行系统，包含定位建图、轨迹规划与控制。",
     coverLabel: "飞行系统 / 项目",
   },
   "rail-drone-mission-studio": {
     longDescription:
-      "RailDrone Mission Studio 是一个浏览器端软件原型，把无人机任务编排、接触线候选复核和机器人—无人机越障接力放在统一入口下演示，同时明确与真实飞控保持隔离。",
+      "无人机任务编排、接触线复核和车—机协同的浏览器原型。",
     coverLabel: "接触网协同 / 项目",
   },
   chordpilot: {
     longDescription:
-      "ChordPilot 将上传的 MP3 或 WAV 音频转换为同步和弦时间线，通过色度分析和轻量模板匹配，为听音、练习与扒谱生成一份可继续修正的初稿。",
+      "将 MP3/WAV 转为和弦时间线，支持播放同步及 TXT/JSON 导出。",
     coverLabel: "音乐 / 项目",
   },
   "python-data-analysis-quiz": {
@@ -185,27 +185,27 @@ const chineseProjectCopy: Record<string, { longDescription: string; coverLabel: 
   },
   gamememory: {
     longDescription:
-      "GameMemory 是一个个人游戏档案网站，支持 RAWG 搜索、Steam 游戏库导入、SteamGridDB 封面、Supabase 数据、评分、短评、统计与公开记忆墙。",
+      "个人游戏档案：搜索游戏、导入 Steam 库、评分、短评和公开记忆墙。",
     coverLabel: "游戏 / 项目",
   },
   "string-blade": {
     longDescription:
-      "String Blade 把吉他和弦转换为战斗动作，通过 Phaser、麦克风和弦识别、Web MIDI、校准工具与节奏判定，构成 Duel 和 Progression 两种玩法。项目现已被独立游戏策展平台 DEAD.ARMY 收录。",
+      "用吉他和弦控制战斗与节奏，包含 Duel 和 Progression 两种玩法。",
     coverLabel: "已被 DEAD.ARMY 收录",
   },
   "fretboard-caged-lab": {
     longDescription:
-      "一个连接吉他与钢琴的双语乐理学习空间，把 CAGED 指型、和弦音、音程、键盘布局与五线谱基础放在同一套交互视图中。",
+      "中英双语乐理工具，联动吉他 CAGED 指型、钢琴键盘、音程与五线谱。",
     coverLabel: "音乐 / 项目",
   },
   "interactive-particle-saturn": {
     longDescription:
-      "一个由响应式粒子场构成的浏览器艺术作品，结合 Three.js、MediaPipe 手势追踪、GLSL、拖拽交互与实时状态切换，让稳定轨道逐渐进入湍动。",
+      "用摄像头手势或拖拽控制土星粒子的轨道、尺度与扰动。",
     coverLabel: "土星 / 项目",
   },
   "community-issue-resolution-platform": {
     longDescription:
-      "基层公共问题闭环治理平台是一套面向乡村与城乡社区的轻量化 Web 原型，聚焦排水积水、环境卫生、公共设施损坏和安全隐患等高频问题。平台将居民上报、地图定位、管理受理、任务分派、现场处置、办结反馈与居民评价串成可追溯的事件链。当前公开页面使用演示数据，项目源码因比赛准备暂未公开。",
+      "社区问题上报与处置原型，涵盖定位、分派、反馈和评价。公开页面使用演示数据，源码暂未公开。",
     coverLabel: "基层治理 / 原型项目",
   },
   "smart-fishing-alert": {

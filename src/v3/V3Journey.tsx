@@ -9,6 +9,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import V3ChapterStrike from "./V3ChapterStrike";
 import V3RevealTitle from "./V3RevealTitle";
+import { BIRDNET_CONTRIBUTION_URL } from "./V3OpenSource";
 import { useV3Language, type V3Language } from "./V3Language";
 
 type MilestoneTone = "complete" | "active";
@@ -24,7 +25,7 @@ interface JourneyMilestone {
   time: string;
   title: string;
   work: string;
-  outcome: string;
+  outcome?: string;
   status: string;
   tone: MilestoneTone;
   current?: boolean;
@@ -34,8 +35,6 @@ interface JourneyMilestone {
 
 interface JourneyLanguageCopy {
   eyebrow: string;
-  title: string;
-  intro: string;
   originLabel: string;
   currentLabel: string;
   workLabel: string;
@@ -48,47 +47,40 @@ interface JourneyLanguageCopy {
 
 const journeyCopy: Record<V3Language, JourneyLanguageCopy> = {
   zh: {
-    eyebrow: "成长轨迹 / FLIGHT LOG",
-    title: "一路把热爱，变成真实系统。",
-    intro:
-      "从敲下第一行代码，到做出跨越软件、硬件与音乐技术的可运行项目。这是一条仍在延展的实践路径。",
+    eyebrow: "2019—2026",
     originLabel: "起点",
     currentLabel: "当前",
     workLabel: "实践",
     outcomeLabel: "结果",
-    nextLabel: "下一航段",
+    nextLabel: "下一步",
     routeLabel: "成长轨迹时间线",
     newTabLabel: "在新标签页打开",
     milestones: [
       {
         id: "first-code",
         time: "2019",
-        title: "第一次接触编程",
-        work: "初中时期第一次接触编程，开始尝试通过代码让计算机按照自己的想法运行。",
-        outcome:
-          "对软件、自动化与技术创造的长期兴趣由此开始，也为后来学习电子信息、嵌入式和无人系统打下基础。",
+        title: "开始编程",
+        work: "初中开始学习编程。",
         status: "已完成",
         tone: "complete",
       },
       {
         id: "embedded-shift",
         time: "2025.10",
-        title: "从软件走向嵌入式",
+        title: "学习嵌入式开发",
         work:
-          "正式接触单片机和嵌入式硬件，学习传感器、控制器与程序如何协同，并开始练习硬件连接、程序烧录和系统调试。",
-        outcome:
-          "建立了单片机与嵌入式开发的基础认识，技术视野从纯软件扩展到软硬件结合。",
+          "学习单片机、传感器接入、程序烧录与硬件调试。",
         status: "进行中",
         tone: "active",
       },
       {
         id: "saturn-launch",
         time: "2026.04",
-        title: "完成第一个真正上线的项目",
+        title: "发布 Particle Saturn",
         work:
-          "完成 Interactive Particle Saturn，用 Three.js 构建粒子化土星、动态轨道与沉浸式交互，并加入手势控制、动态光影和稳定到混沌的状态变化。",
+          "制作支持手势控制的粒子土星。",
         outcome:
-          "第一次独立走完开发、完善与公开部署的完整流程，实践了 Three.js、MediaPipe、GLSL、粒子系统和实时交互。",
+          "首次完成项目的独立开发与公开部署。",
         status: "已完成 / 持续迭代",
         tone: "complete",
         links: [
@@ -107,11 +99,11 @@ const journeyCopy: Record<V3Language, JourneyLanguageCopy> = {
       {
         id: "music-technology",
         time: "2026.05—2026.06",
-        title: "让音乐兴趣成为技术方向",
+        title: "开发音乐工具",
         work:
-          "先完成双语交互式乐理工具 Fret & Key Theory Lab，随后开发 ChordPilot，把方向从乐理可视化推进到音频上传、和弦分析与播放同步时间轴。",
+          "开发 Fret & Key 乐理工具和 ChordPilot 和弦分析工具。",
         outcome:
-          "形成了从学习可视化到音频分析的两层实践，覆盖 Vue 3、FastAPI、librosa、NumPy、SciPy，以及前后端协作与结果导出。",
+          "支持交互式乐理学习与同步和弦时间轴。",
         status: "进行中 / 持续迭代",
         tone: "active",
         links: [
@@ -140,10 +132,10 @@ const journeyCopy: Record<V3Language, JourneyLanguageCopy> = {
       {
         id: "string-blade-recognition",
         time: "2026.07",
-        title: "String Blade 被外部平台收录",
-        work: "独立完成并发布 String Blade，把作品打磨成可以直接在线体验的互动项目。",
+        title: "String Blade 获收录",
+        work: "独立开发并发布吉他和弦战斗游戏。",
         outcome:
-          "项目被 DEAD.ARMY 正式收录，并获得收录页面管理权限。这是作品第一次被外部平台主动发现与展示。",
+          "获 DEAD.ARMY 收录。",
         status: "已完成 / 持续维护",
         tone: "complete",
         links: [
@@ -162,16 +154,16 @@ const journeyCopy: Record<V3Language, JourneyLanguageCopy> = {
       {
         id: "rail-drone-studio",
         time: "2026.07.10—至今",
-        title: "构建无人机与机器人协同软件原型",
+        title: "无人机与机器人协同原型",
         work:
-          "围绕激光雷达自主无人机方向，完成 RailDrone Mission Studio：以航点任务编辑、接触线识别复核和机器人—无人机协同闭环三个工作区，验证任务规划与越障流程。",
+          "开发航点编排、接触线复核与机器人—无人机协同原型。",
         outcome:
-          "原型已实现路线仿真、事件驱动状态机、双端互锁、故障注入、异常恢复和数据导出。目前仍是浏览器端验证系统，尚未连接真实飞控、机器人或机械执行机构。",
-        status: "进行中 / 下一步",
+          "浏览器端验证，尚未接入真实飞控、机器人或执行机构。",
+        status: "进行中",
         tone: "active",
         current: true,
         next:
-          "继续接入真实感知、通信、飞控与机械执行系统，推动无人机与四川锐恩智铁自主避障机器人形成空中接驳式协同闭环。",
+          "接入实机感知、通信、飞控与机械执行。",
         links: [
           {
             label: "GitHub",
@@ -190,50 +182,53 @@ const journeyCopy: Record<V3Language, JourneyLanguageCopy> = {
           },
         ],
       },
+      {
+        id: "birdnet-contribution",
+        time: "2026.10.12",
+        title: "贡献 BirdNET 中文翻译",
+        work: "修订 BirdNET-Analyzer 的 14 处简体中文文案。",
+        outcome: "PR #1005 已合并至官方主分支。",
+        status: "已合并",
+        tone: "complete",
+        links: [{ label: "查看已合并 PR #1005", href: BIRDNET_CONTRIBUTION_URL, kind: "github" }],
+      },
     ],
   },
   en: {
-    eyebrow: "GROWTH JOURNEY / FLIGHT LOG",
-    title: "Turning curiosity into working systems.",
-    intro:
-      "From the first line of code to deployable work across software, hardware, music, and autonomous systems. This is not a skill list, but a practice route that is still unfolding.",
+    eyebrow: "2019—2026",
     originLabel: "Origin",
     currentLabel: "Current",
     workLabel: "Practice",
     outcomeLabel: "Outcome",
-    nextLabel: "Next vector",
+    nextLabel: "Next",
     routeLabel: "Personal growth timeline",
     newTabLabel: "Open in a new tab",
     milestones: [
       {
         id: "first-code",
         time: "2019",
-        title: "First contact with programming",
-        work: "I began programming in middle school, experimenting with code as a way to make a computer follow an idea of my own.",
-        outcome:
-          "That first encounter created a lasting interest in software, automation, and technical making, later supporting my work in electronics, embedded systems, and autonomy.",
+        title: "Started programming",
+        work: "Began learning to code in middle school.",
         status: "Completed",
         tone: "complete",
       },
       {
         id: "embedded-shift",
         time: "2025.10",
-        title: "From software into embedded systems",
+        title: "Started embedded development",
         work:
-          "I moved into microcontrollers and embedded hardware, learning how programs, sensors, and controllers work together through wiring, flashing, and system debugging.",
-        outcome:
-          "I gained a foundation in embedded development and expanded my focus from software alone to integrated hardware-software systems.",
+          "Learned microcontrollers, sensor integration, firmware flashing, and hardware debugging.",
         status: "In progress",
         tone: "active",
       },
       {
         id: "saturn-launch",
         time: "2026.04",
-        title: "First fully deployed project",
+        title: "Published Particle Saturn",
         work:
-          "I built Interactive Particle Saturn with a particle-based planet, dynamic rings, gesture control, lighting, and transitions between stable and chaotic visual states.",
+          "Built a particle-based Saturn with gesture controls.",
         outcome:
-          "It was my first project taken through development, refinement, and public deployment, using Three.js, MediaPipe, GLSL, particle systems, and real-time interaction.",
+          "My first independently developed and publicly deployed project.",
         status: "Completed / iterating",
         tone: "complete",
         links: [
@@ -252,11 +247,11 @@ const journeyCopy: Record<V3Language, JourneyLanguageCopy> = {
       {
         id: "music-technology",
         time: "2026.05—2026.06",
-        title: "Turning music into a technical direction",
+        title: "Built music tools",
         work:
-          "I first completed the bilingual Fret & Key Theory Lab, then built ChordPilot to move from theory visualization into uploaded-audio analysis and a playback-synchronized chord timeline.",
+          "Built Fret & Key Theory Lab and the ChordPilot audio-analysis tool.",
         outcome:
-          "Together they span learning visualization and audio analysis, with Vue 3, FastAPI, librosa, NumPy, SciPy, full-stack integration, and result export.",
+          "Interactive music theory and playback-synchronized chord timelines.",
         status: "In progress / iterating",
         tone: "active",
         links: [
@@ -285,10 +280,10 @@ const journeyCopy: Record<V3Language, JourneyLanguageCopy> = {
       {
         id: "string-blade-recognition",
         time: "2026.07",
-        title: "String Blade featured by an external platform",
-        work: "I independently completed and released String Blade as an interactive project that can be played directly online.",
+        title: "String Blade featured",
+        work: "Independently built and released a guitar-chord combat game.",
         outcome:
-          "DEAD.ARMY formally listed the project and granted me access to manage its page. It was the first time my work was independently discovered and presented by an external platform.",
+          "Featured by DEAD.ARMY.",
         status: "Completed / maintained",
         tone: "complete",
         links: [
@@ -307,16 +302,16 @@ const journeyCopy: Record<V3Language, JourneyLanguageCopy> = {
       {
         id: "rail-drone-studio",
         time: "2026.07.10—NOW",
-        title: "Building a drone-robot collaboration prototype",
+        title: "Drone–robot collaboration prototype",
         work:
-          "I built RailDrone Mission Studio around LiDAR autonomous flight: waypoint mission editing, contact-line detection review, and a robot-drone state-machine loop for planning and obstacle-transfer validation.",
+          "Built waypoint planning, contact-line review, and drone–robot coordination workspaces.",
         outcome:
-          "The prototype covers route simulation, event-driven control, dual-end interlocks, fault injection, recovery, and data export. It remains a browser-based validation system and is not yet connected to real vehicles or mechanisms.",
-        status: "In progress / next step",
+          "Browser-based validation; not yet connected to real flight control, robots, or actuators.",
+        status: "In progress",
         tone: "active",
         current: true,
         next:
-          "Connect real perception, communication, flight control, and mechanical execution to develop an aerial handoff loop with Sichuan Ruien Zhitie autonomous obstacle-avoidance robots.",
+          "Integrate real sensors, communication, flight control, and actuators.",
         links: [
           {
             label: "GitHub",
@@ -335,6 +330,16 @@ const journeyCopy: Record<V3Language, JourneyLanguageCopy> = {
           },
         ],
       },
+      {
+        id: "birdnet-contribution",
+        time: "2026.10.12",
+        title: "BirdNET Chinese translations",
+        work: "Revised 14 Simplified Chinese strings in BirdNET-Analyzer.",
+        outcome: "PR #1005 merged into upstream main.",
+        status: "Merged",
+        tone: "complete",
+        links: [{ label: "View merged PR #1005", href: BIRDNET_CONTRIBUTION_URL, kind: "github" }],
+      },
     ],
   },
 };
@@ -346,6 +351,7 @@ const milestoneDateTime: Record<string, string> = {
   "music-technology": "2026-05",
   "string-blade-recognition": "2026-07",
   "rail-drone-studio": "2026-07-10",
+  "birdnet-contribution": "2026-10-12",
 };
 
 const journeyEntryVariants: Variants = {
@@ -411,6 +417,7 @@ const visibleMilestoneIds = new Set([
   "embedded-shift",
   "music-technology",
   "rail-drone-studio",
+  "birdnet-contribution",
 ]);
 
 export default function V3Journey() {
@@ -470,11 +477,8 @@ export default function V3Journey() {
             04 / {copy.eyebrow}
           </motion.p>
           <motion.h2 id="journey-title" variants={journeyHeadingItemVariants}>
-            <V3RevealTitle key={language} text={language === "zh" ? "一步一步，" : "One step."} /><br /><V3RevealTitle key={language + "-line"} text={language === "zh" ? "让想法落地。" : "Then the next."} />
+            <V3RevealTitle key={language} text={language === "zh" ? "经历" : "Timeline"} />
           </motion.h2>
-          <motion.p className="v3-journey-intro" variants={journeyHeadingItemVariants}>
-            {copy.intro}
-          </motion.p>
           <motion.div className="v3-journey-range" aria-hidden="true" variants={journeyRangeVariants}>
             <span>
               <small>{copy.originLabel}</small>
@@ -539,10 +543,12 @@ export default function V3Journey() {
                         <dt>{copy.workLabel}</dt>
                         <dd>{milestone.work}</dd>
                       </div>
-                      <div>
-                        <dt>{copy.outcomeLabel}</dt>
-                        <dd>{milestone.outcome}</dd>
-                      </div>
+                      {milestone.outcome ? (
+                        <div>
+                          <dt>{copy.outcomeLabel}</dt>
+                          <dd>{milestone.outcome}</dd>
+                        </div>
+                      ) : null}
                     </dl>
 
                     {milestone.next ? (

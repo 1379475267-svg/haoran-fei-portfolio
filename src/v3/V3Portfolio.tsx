@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import V3About from "./V3About";
+import V3Thoughts from "./V3Thoughts";
 import V3Capabilities from "./V3Capabilities";
 import V3Footer from "./V3Footer";
 import V3NightFlightHero from "./V3NightFlightHero";
@@ -15,6 +16,7 @@ import V3OpeningSequence, {
 } from "./V3OpeningSequence";
 import V3ProjectReel from "./V3ProjectReel";
 import V3Projects from "./V3Projects";
+import V3OpenSource from "./V3OpenSource";
 import { V3LanguageProvider, useV3Language } from "./V3Language";
 
 function shouldPlayOpening() {
@@ -195,12 +197,14 @@ function V3PortfolioContent() {
         </a>
         <V3Nav ready={openingState.contentReady} musicControlRef={musicControlRef} />
         <main id="main-content" tabIndex={-1}>
-          <V3NightFlightHero ready={openingState.contentReady} />
+          <V3NightFlightHero ready={openingState.contentReady} playbackReady={!openingState.openingActive} />
+          <V3Thoughts />
           <V3ProjectReel />
           <V3FlightNotes />
           <V3About />
           <V3Capabilities />
           <V3Projects />
+          <V3OpenSource />
           <V3Journey />
         </main>
         <V3Footer />

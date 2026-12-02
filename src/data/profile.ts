@@ -86,9 +86,9 @@ export const profile = {
   secondaryEmail: "fei1379475267@gmail.com",
   qq: "1379475267",
   wechat: "Congee",
-  wechatQr: "./projects/wechat-qr.webp",
+  wechatQr: "/projects/wechat-qr.webp",
   whatsapp: "Congee",
-  whatsappQr: "./contact/whatsapp-qr.png",
+  whatsappQr: "/contact/whatsapp-qr.png",
   github: "https://github.com/1379475267-svg",
   heroIntro:
     "I build hands-on systems across autonomous robotics, embedded development, and music technology. I turn learning into tangible work - quietly, clearly, and with personal style.",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     "category": "Tool",
     "tagline": "A Windows desktop companion for the time between defeat and respawn.",
     "description": "Read your League of Legends life state, switch to an existing entertainment window after death, and return for respawn.",
-    "longDescription": "DeadTime v0.1 is a Windows desktop beta that reads the local player's life state through League of Legends' documented Live Client Data API. After confirming a death, it can switch to an existing entertainment window and return around respawn. Window ownership tracking cancels the return if you switch elsewhere. VALORANT currently supports process detection only; live-match compatibility still needs testing. This is an independent project without Riot authorization.",
+    "longDescription": "Uses League of Legends' local player state to switch windows after death and return for respawn. Manual window changes cancel the automatic return.",
     "tech": [
       "Python",
       "PySide6",
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     "category": "Tool",
     "tagline": "A calmer way to name and organize local documents.",
     "description": "Review editable filename and folder suggestions before changing your files.",
-    "longDescription": "DocPilot is a Windows desktop tool that scans DOCX, text-based PDF, PPTX, and TXT files. Local rules suggest project names, document types, versions, filenames, and folders. Every change is previewed and explicitly confirmed; the latest organization can be undone when paths remain available.",
+    "longDescription": "A Windows tool for organizing DOCX, text-based PDF, PPTX and TXT files. Preview and confirm filename and folder changes; the latest organization can be undone while paths remain valid.",
     "tech": [
       "Tauri",
       "Rust",
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     tagline: "A student-team development archive for a real LiDAR autonomous flight stack.",
     description: "A traceable workspace for restoring, testing, and extending an education and research drone.",
     longDescription:
-      "A student team workspace for preserving the factory baseline and extending a real research drone. The current stack combines Livox Mid-360 and Faster-LIO localization and mapping with Diff-Planner local trajectory planning and PX4 control on Jetson Orin NX.",
+      "A student team's LiDAR flight system for localization, mapping, trajectory planning and control.",
     tech: ["ROS 1", "PX4", "Faster-LIO", "Diff-Planner"],
     coverType: "drone",
     featured: true,
@@ -211,7 +211,7 @@ export const projects: Project[] = [
     tagline: "A browser mission studio for contact-line recognition and robot-drone handoff.",
     description: "A Vue-based prototype for mission planning, contact-line review, and obstacle handoff rehearsals.",
     longDescription:
-      "RailDrone Mission Studio is a browser-based software prototype for planning drone missions, reviewing contact-line candidates, and rehearsing robot-drone obstacle handoff. Three workspaces share one entry while keeping demo outputs separate from real flight control.",
+      "A browser prototype for drone mission planning, contact-line review and robot–drone handoff.",
     tech: ["Contact-line vision", "Robot-drone handoff", "Vue 3 / TypeScript"],
     coverType: "rail",
     featured: false,
@@ -230,7 +230,7 @@ export const projects: Project[] = [
     tagline: "Automatic chord timeline analysis for local music files.",
     description: "A local Vue and FastAPI music-tech app for automatic chord timeline analysis.",
     longDescription:
-      "ChordPilot turns uploaded MP3 or WAV files into a synchronized chord timeline, using chroma analysis and lightweight template matching to create a useful draft for listening, practice, and transcription.",
+      "Turns MP3/WAV audio into a synchronized chord timeline with TXT/JSON export.",
     tech: ["Vue 3", "FastAPI", "librosa"],
     coverType: "music",
     featured: false,
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     tagline: "A full-stack personal archive for every game worth remembering.",
     description: "A Vue-based game archive for importing, rating, reviewing, and organizing a personal library.",
     longDescription:
-      "GameMemory is a full-stack personal game archive with RAWG search, Steam library import, SteamGridDB artwork, Supabase data, ratings, reviews, statistics, and a public Memory Wall.",
+      "A personal game archive with search, Steam library import, ratings, reviews and a public Memory Wall.",
     tech: ["Vue 3", "Supabase", "Netlify"],
     coverType: "game",
     featured: false,
@@ -283,7 +283,7 @@ export const projects: Project[] = [
     tagline: "A browser guitar-chord combat game powered by live musical input.",
     description: "Play chords to attack, guard, parry and follow rhythm-based progressions.",
     longDescription:
-      "String Blade turns guitar chords into battle actions across Duel and Progression modes, combining Phaser combat with microphone chord recognition, Web MIDI input, calibration tools and rhythm timing. The project is now featured on the independent game curation platform DEAD.ARMY.",
+      "Control combat and rhythm with guitar chords in Duel and Progression modes.",
     tech: ["Phaser", "Web Audio", "Web MIDI"],
     coverType: "game",
     featured: false,
@@ -308,7 +308,7 @@ export const projects: Project[] = [
     tagline: "A bilingual guitar and piano music-theory visualizer.",
     description: "An interactive theory lab connecting CAGED shapes, fretboard notes, piano keys, and staff notation.",
     longDescription:
-      "Fret & Key Theory Lab is a bilingual visual learning space for guitar and piano, connecting CAGED shapes, chord tones, scale intervals, keyboard layout, and beginner staff notation.",
+      "A bilingual music-theory tool connecting guitar CAGED shapes, piano keys, intervals and staff notation.",
     tech: ["JavaScript", "CAGED", "Music Theory"],
     coverType: "music",
     featured: false,
@@ -326,7 +326,7 @@ export const projects: Project[] = [
     tagline: "A gesture-driven particle Saturn with orbital dynamics.",
     description: "A cinematic Three.js particle system with hand tracking, orbital motion, and controlled chaos transitions.",
     longDescription:
-      "Interactive Particle Saturn is a browser artwork built from a responsive particle field, combining Three.js, MediaPipe hand tracking, GLSL, drag interaction, and real-time transitions from stable orbit to turbulence.",
+      "Control a particle Saturn's orbit, scale and turbulence with camera gestures or dragging.",
     tech: ["Three.js", "MediaPipe", "GLSL"],
     coverType: "saturn",
     featured: false,
@@ -361,7 +361,7 @@ export const projects: Project[] = [
     tagline: "A lightweight civic workflow for turning local public issues into traceable resolutions.",
     description: "A Vue and FastAPI prototype connecting resident reports with map-based triage, management workspaces, and follow-up feedback.",
     longDescription:
-      "Community Issue Resolution Platform is a competition project for rural and community settings. It connects resident reporting, map location, management intake, assignment, on-site handling, closure feedback, resident evaluation, and operational review into one traceable event chain. The current public site is an early prototype using demonstration data; source code is private while the project is being prepared for competition review.",
+      "A community issue-reporting prototype covering location, assignment, feedback and evaluation. The public page uses demo data; source code is private.",
     tech: ["Vue 3 / TypeScript", "FastAPI", "SQLite", "Docker / Nginx", "Gaode JS API"],
     coverType: "ai",
     featured: false,

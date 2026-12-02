@@ -55,7 +55,7 @@
   .nightflight-hero-film figcaption { font-size: .5rem; }
   .nightflight-margin-label { margin-bottom: .8rem; font-size: .55rem; }
   .nightflight-hero-statement { font-size: 2.5rem; }
-  .nightflight-hero-statement br { display: none; }
+  .nightflight-hero-statement br { display: initial; }
   .nightflight-hero-description { max-width: 32ch; font-size: .86rem; margin: 1rem 0 1.4rem; }
   .nightflight-scroll-link { display: none; }
   .nightflight-chapter-index { margin-top: 2.2rem; }

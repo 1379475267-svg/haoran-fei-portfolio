@@ -15,31 +15,31 @@ const capabilityFacts: Record<V3Language, Capability[]> = {
     {
       area: "自主飞行",
       description:
-        "从激光雷达定位建图，到局部规划和 PX4 控制，以仿真先行、实机分阶段验证来推进系统。",
+        "激光雷达定位、路径规划与飞行控制，分阶段验证。",
       tools: "ROS 1 / PX4 / Faster-LIO / Diff-Planner",
     },
     {
       area: "嵌入式系统",
       description:
-        "把传感器输入、控制逻辑与硬件反馈收束成可测量、可复现的工作原型。",
+        "传感器接入、控制逻辑与硬件调试。",
       tools: "C / STM32 / Sensors",
     },
     {
       area: "Web 工程",
       description:
-        "用现代前端技术构建能部署、能维护，也能清晰讲述复杂项目的交互界面。",
+        "Web 应用与交互可视化。",
       tools: "React / Vue / TypeScript / Three.js",
     },
     {
       area: "AI 协作开发",
       description:
-        "让 AI 参与任务拆解、原型、重构与文档，同时把判断、验证和版本记录留在工程流程里。",
+        "AI 辅助原型、重构和文档，配合验证与版本管理。",
       tools: "Python / Git / Codex",
     },
     {
       area: "音乐技术",
       description:
-        "把长期吉他与钢琴练习转化为和弦分析、音乐可视化与实时输入工具。",
+        "和弦分析、音乐可视化与实时输入。",
       tools: "Web Audio / Web MIDI / librosa",
     },
   ],
@@ -47,31 +47,31 @@ const capabilityFacts: Record<V3Language, Capability[]> = {
     {
       area: "Autonomous flight",
       description:
-        "Connecting LiDAR localization and mapping to local planning and PX4 control, with simulation-first and staged hardware validation.",
+        "LiDAR localization, path planning, and flight control with staged validation.",
       tools: "ROS 1 / PX4 / Faster-LIO / Diff-Planner",
     },
     {
       area: "Embedded systems",
       description:
-        "Turning sensor input, control logic, and hardware feedback into measurable, reproducible working prototypes.",
+        "Sensor integration, control logic, and hardware debugging.",
       tools: "C / STM32 / Sensors",
     },
     {
       area: "Web engineering",
       description:
-        "Building deployable, maintainable interfaces that make complex project systems legible and interactive.",
+        "Web applications and interactive visualization.",
       tools: "React / Vue / TypeScript / Three.js",
     },
     {
       area: "AI-assisted development",
       description:
-        "Using AI for task breakdown, prototyping, refactoring, and documentation while keeping judgment and verification in the engineering loop.",
+        "AI-assisted prototypes, refactoring, and documentation with verification and version control.",
       tools: "Python / Git / Codex",
     },
     {
       area: "Music technology",
       description:
-        "Translating long-term guitar and piano practice into chord analysis, music visualization, and live-input tools.",
+        "Chord analysis, music visualization, and live input.",
       tools: "Web Audio / Web MIDI / librosa",
     },
   ],

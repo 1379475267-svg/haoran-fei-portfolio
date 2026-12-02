@@ -58,6 +58,18 @@ export const HOME_HEART_MOTION = {
   bloomEnd: 15.1,
 } as const;
 
-/** Home is the published soundtrack; an explicit build flag retains the old comparison master. */
+const MOUNTAIN_TRACK = {
+  ...HOME_HEART_TRACK,
+  id: "the-mountain",
+  title: "The Mountain",
+  compactTitle: "The Mountain",
+  artist: "",
+  source: "./audio/the-mountain-soul-rnb.mp3",
+  defaultVolume: 0.26,
+  opening: { duration: 3.35, contentReveal: 1.8, logoFlightStart: 2.1, logoFlightEnd: 2.9, apertureStart: 2.15, apertureEnd: 3.1 },
+} as const;
+
+/** The former tracks remain available for comparison through the build flag. */
 export const V3_BACKGROUND_TRACK = import.meta.env.VITE_SOUNDTRACK_PREVIEW === "manifold"
-  ? MANIFOLD_TRACK : HOME_HEART_TRACK;
+  ? MANIFOLD_TRACK : import.meta.env.VITE_SOUNDTRACK_PREVIEW === "home-heart"
+    ? HOME_HEART_TRACK : MOUNTAIN_TRACK;
