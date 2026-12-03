@@ -1,0 +1,83 @@
+/* Palette for the live particle edition. */
+:root {
+  --bg: #101713;
+  --bg-2: #1a211e;
+  --ink: #f2efe7;
+  --ink-2: #c6c9bd;
+  --ink-3: #a1aa9d;
+  --rule: rgb(208 219 197 / 17%);
+  --forest: #24372e;
+  --shade: #0e1512;
+  --tinted-glass: rgb(15 23 19 / 94%);
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 37%, rgb(52 78 63 / 43%), transparent 64%),
+    linear-gradient(155deg, var(--shade), #18211d 65%, var(--bg));
+}
+.payload-sticky { background-color: var(--bg); }
+.kit {
+  background: linear-gradient(125deg, var(--bg), #202e26 58%, #19241e);
+}
+.sense {
+  background: linear-gradient(155deg, #19241e, #202b25 48%, var(--bg));
+}
+.archive {
+  background: radial-gradient(ellipse at 78% 17%, #25332b, transparent 68%),
+              linear-gradient(160deg, #19231e, var(--shade));
+}
+.contact {
+  background: linear-gradient(155deg, var(--forest), #18241e 45%, var(--shade));
+}
+.nav {
+  background: linear-gradient(to bottom, var(--tinted-glass), rgb(15 23 19 / 74%) 68%, transparent);
+}
+.nav-menu, .hang-tag, .frame-label, .archive-preview .tag { background-color: var(--tinted-glass); }
+.menu { background: rgb(15 23 19 / 97%); }
+.sense-tabs { background: rgb(17 26 21 / 90%); }
+.archive-preview { background-color: #18201b; }
+.birdnet-card { background: linear-gradient(125deg, #24342b, #151e19); }
+.notes, .birdnet { --ink-3: #66705f; }
+.birdnet-card { --ink-3: #a1aa9d; }
+@media (max-width: 640px), (max-height: 550px) and (orientation: landscape) and (pointer: coarse) {
+  .nav { background: var(--tinted-glass); }
+  .hero { background: radial-gradient(ellipse at 83% 40%, #24352b, transparent 74%), var(--shade); }
+}
+
+@media (min-width: 900px) {
+  .contact {
+    --contact-type: clamp(7rem, 15.4vw, 19rem);
+    --contact-leading: .96;
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    column-gap: clamp(1rem, 3.2vw, 4.5rem);
+    align-items: start;
+    padding-top: clamp(4.5rem, 7vw, 8rem);
+  }
+  .contact > .section-tag { grid-column: 1 / -1; margin-bottom: 1.6rem; }
+  .contact-title {
+    grid-area: 2 / 1 / span 2 / 2;
+    margin: 0;
+    font-size: var(--contact-type);
+    line-height: var(--contact-leading);
+    transform: none !important;
+  }
+  .contact-title span { overflow: visible; }
+  .contact .qr-row {
+    grid-area: 2 / 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+    width: min(100%, 32rem);
+    margin: calc(var(--contact-type) * var(--contact-leading)) 0 0;
+  }
+  .contact .qr-row figure { min-width: 0; align-content: start; gap: .55rem; opacity: 1; transform: none; }
+  .contact .qr-row .qr { width: 100%; height: auto; aspect-ratio: 1; }
+  .contact .qr-row figcaption { line-height: 1.5; }
+  .contact-mail { grid-area: 3 / 2; width: min(100%, 32rem); margin-top: 1.4rem; opacity: 1; transform: none; }
+  .contact-mail a { padding-block: .75rem; }
+  .contact-mail strong { font-size: clamp(1rem, 1.6vw, 1.45rem); }
+  .contact-mail p { padding-block: .75rem; }
+  .contact-line { grid-column: 1 / -1; margin-top: clamp(2.5rem, 4vw, 4.5rem); }
+}

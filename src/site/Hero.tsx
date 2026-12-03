@@ -1,0 +1,110 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import HeroCloud from "./HeroCloud";
+import { useCopy, useReduced } from "./hooks";
+import { useMusic } from "./music";
+
+function shouldOpen() {
+  if (typeof window === "undefined") return false;
+  if (new URLSearchParams(window.location.search).get("intro") === "1") return true;
+  if (window.location.hash && window.location.hash !== "#home") return false;
+  if (window.scrollY > 0) return false;
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  return nav?.type !== "back_forward";
+}
+
+export function useOpening() {
+  const [open, setOpen] = useState(shouldOpen);
+  return { open, close: useCallback(() => setOpen(false), []) };
+}
+
+export default function Hero({ opening, onEnter }: { opening: boolean; onEnter: () => void }) {
+  const { t, lang } = useCopy();
+  const reduced = useReduced();
+  const music = useMusic();
+  const [loaded, setLoaded] = useState(1);
+  const [ready, setReady] = useState(false);
+  const hintRef = useRef<HTMLSpanElement>(null);
+  const dissolveRef = useRef<HTMLCanvasElement>(null);
+  const frameRef = useRef(0);
+  const fontReady = useCallback(() => setLoaded((value) => Math.max(value, 2)), []);
+  const cloudReady = useCallback(() => setLoaded(3), []);
+  const [mountedAt] = useState(() => performance.now());
+
+  function enter() {
+    music.start();
+    const hint = hintRef.current;
+    const canvas = dissolveRef.current;
+    const context = canvas?.getContext("2d");
+    if (!reduced && hint && canvas && context) {
+      const { width, height } = canvas.getBoundingClientRect();
+      const style = getComputedStyle(hint);
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.scale(ratio, ratio);
+      context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      context.fontStretch = "extra-expanded";
+      context.letterSpacing = style.letterSpacing;
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText(hint.textContent ?? "", width / 2, height / 2);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      const points: { x: number; y: number; offset: number }[] = [];
+      for (let y = 0; y < height; y += 3) {
+        for (let x = 0; x < width; x += 3) {
+          const pixel = Math.floor(y * ratio) * canvas.width + Math.floor(x * ratio);
+          if (pixels[pixel * 4 + 3] > 115) points.push({ x, y, offset: Math.sin(x * 1.37 + y * 2.41) });
+        }
+      }
+      const start = performance.now();
+      const scatter = (now: number) => {
+        const progress = Math.min(1, (now - start) / 620);
+        context.clearRect(0, 0, width, height);
+        context.fillStyle = "#e3cfaa";
+        for (const { x, y, offset } of points) {
+          context.globalAlpha = Math.pow(1 - progress, 1.5 + offset);
+          context.fillRect(x + offset * progress * 30, y - progress * (35 + offset * 26), 1.7, 1.7);
+        }
+        if (progress < 1) frameRef.current = requestAnimationFrame(scatter);
+      };
+      scatter(start);
+    }
+    onEnter();
+  }
+
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
+
+  useEffect(() => {
+    if (!opening) return undefined;
+    if (loaded < 3) return undefined;
+    const remaining = reduced ? 0 : Math.max(150, 360 - (performance.now() - mountedAt));
+    const timeout = window.setTimeout(() => setReady(true), remaining);
+    return () => window.clearTimeout(timeout);
+  }, [opening, loaded, mountedAt, reduced]);
+
+  return (
+    <section className="hero" id="home" aria-labelledby="hero-title" data-assembled={!opening || undefined}>
+      <HeroCloud assembled={!opening} energy={music.energy} reduced={reduced}
+        onFontReady={fontReady} onReady={cloudReady} />
+      <canvas className="opening-dissolve" ref={dissolveRef} aria-hidden="true" />
+      <h1 id="hero-title" className="sr-only">{lang === "zh" ? "费浩然 Haoran Fei" : "Haoran Fei"}</h1>
+
+      <div className="hero-hud" aria-hidden={opening || undefined}>
+        <span className="mono">{t.hero.role}</span>
+        <a className="mono hero-scroll" href="#payload" tabIndex={opening ? -1 : undefined}><span className="scroll-tick" aria-hidden="true" />{t.hero.scroll}</a>
+      </div>
+
+      {opening && (
+        <div className="opening" data-ready={ready || undefined}>
+          {ready ? (
+            <button className="opening-entry" type="button" aria-label={t.opening.enter} onClick={enter}>
+              <span ref={hintRef} className="opening-entry-hint" lang="en" aria-hidden="true">Press to enter</span>
+            </button>
+          ) : (
+            <progress className="opening-progress" max={3} value={loaded} aria-label={t.opening.loading} />
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

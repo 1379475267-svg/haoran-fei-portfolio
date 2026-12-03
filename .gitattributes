@@ -1,0 +1,2 @@
+# Preserve deployed snapshot bytes on every platform.
+server-dist/** -text
