@@ -24,11 +24,13 @@ const meta = {
 const { lang, path, title, description, ogImage = "/pc/fieldkit.jpg", ogType = "website" } = Astro.props;
 const m = meta[lang];
 const site = Astro.site ?? new URL("https://fhrzz.me");
+// /en/ is off until the old components stop using ./relative asset paths (they break below /en/).
+const enRoutes = import.meta.env.PUBLIC_EN_ROUTE === "1";
 const at = (l: Lang) => new URL(l === "en" ? `/en${path === "/" ? "/" : path}` : path, site).href;
 ---
 
 <!doctype html>
-<html lang={m.htmlLang} data-lang-routes>
+<html lang={m.htmlLang} data-lang-routes={enRoutes || undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -37,9 +39,11 @@ const at = (l: Lang) => new URL(l === "en" ? `/en${path === "/" ? "/" : path}` :
     <title>{title ?? m.title}</title>
     <meta name="description" content={description ?? m.description} />
     <link rel="canonical" href={at(lang)} />
-    <link rel="alternate" hreflang="zh-CN" href={at("zh")} />
-    <link rel="alternate" hreflang="en" href={at("en")} />
-    <link rel="alternate" hreflang="x-default" href={at("zh")} />
+    {enRoutes && <>
+      <link rel="alternate" hreflang="zh-CN" href={at("zh")} />
+      <link rel="alternate" hreflang="en" href={at("en")} />
+      <link rel="alternate" hreflang="x-default" href={at("zh")} />
+    </>}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={m.name} />
     <meta property="og:title" content={title ?? m.title} />
