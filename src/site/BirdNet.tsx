@@ -28,7 +28,7 @@ export default function BirdNet() {
           <p className="mono">{b.count}</p>
           <div className="spectro" aria-hidden="true">
             {Array.from({ length: 48 }, (_, i) => (
-              <i key={i} style={{ ["--h" as string]: `${20 + Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.31)) * 80}%`, ["--d" as string]: `${i * 40}ms` }} />
+              <i key={i} style={{ ["--h" as string]: `${(20 + Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.31)) * 80).toFixed(2)}%`, ["--d" as string]: `${i * 40}ms` }} />
             ))}
           </div>
           <dl className="mono">

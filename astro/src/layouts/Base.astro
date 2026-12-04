@@ -1,0 +1,59 @@
+---
+/**
+ * Document shell. Mirrors the old index.html (colours, preboot style) and adds what it lacked:
+ * canonical URL, zh/en alternates and Open Graph tags. Fonts are self-hosted instead of Google Fonts.
+ */
+import "../styles/fonts.css";
+
+type Lang = "zh" | "en";
+interface Props {
+  lang: Lang;
+  /** Path without the language prefix, e.g. "/" or "/work/nonconvex-alpha/". */
+  path: string;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: "website" | "article";
+}
+
+const meta = {
+  zh: { title: "费浩然｜自主系统与创意技术", description: "费浩然的个人网站：记录自主无人机、嵌入式系统、音乐技术与交互项目。", name: "费浩然", locale: "zh_CN", htmlLang: "zh-CN" },
+  en: { title: "Haoran Fei — Autonomous Systems & Creative Technology", description: "Haoran Fei's portfolio of autonomous robotics, embedded systems, music technology, and interactive projects.", name: "Haoran Fei", locale: "en_US", htmlLang: "en" },
+};
+
+const { lang, path, title, description, ogImage = "/pc/fieldkit.jpg", ogType = "website" } = Astro.props;
+const m = meta[lang];
+const site = Astro.site ?? new URL("https://fhrzz.me");
+const at = (l: Lang) => new URL(l === "en" ? `/en${path === "/" ? "/" : path}` : path, site).href;
+---
+
+<!doctype html>
+<html lang={m.htmlLang} data-lang-routes>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101713" />
+    <title>{title ?? m.title}</title>
+    <meta name="description" content={description ?? m.description} />
+    <link rel="canonical" href={at(lang)} />
+    <link rel="alternate" hreflang="zh-CN" href={at("zh")} />
+    <link rel="alternate" hreflang="en" href={at("en")} />
+    <link rel="alternate" hreflang="x-default" href={at("zh")} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={m.name} />
+    <meta property="og:title" content={title ?? m.title} />
+    <meta property="og:description" content={description ?? m.description} />
+    <meta property="og:url" content={at(lang)} />
+    <meta property="og:image" content={new URL(ogImage, site).href} />
+    <meta property="og:locale" content={m.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style is:inline>
+      html { background: #101713; }
+      .opening-preboot { position: fixed; top: 50%; left: 50%; width: min(45vw, 11rem); height: 2px; transform: translate(-50%, -50%); accent-color: #d4b46c; }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

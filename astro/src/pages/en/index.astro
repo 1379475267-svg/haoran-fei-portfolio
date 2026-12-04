@@ -1,0 +1,8 @@
+---
+import Base from "../../layouts/Base.astro";
+import App from "../../../../src/App";
+import "../../../../src/styles/site.css";
+import "../../../../src/styles/site-mobile.css";
+import "../../../../src/styles/ink.css";
+---
+<Base lang="en" path="/"><div id="root"><App client:load lang="en" caseStudies={import.meta.env.PUBLIC_CASE_STUDIES === "1"} /></div></Base>

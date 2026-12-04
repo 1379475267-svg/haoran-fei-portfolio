@@ -261,12 +261,21 @@ type V3ViewTransitionDocument = Document & {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function V3LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<V3Language>("zh");
+export function V3LanguageProvider({ children, initial = "zh" }: { children: ReactNode; initial?: V3Language }) {
+  const [language, setLanguageState] = useState<V3Language>(initial);
   const setLanguage = useCallback((nextLanguage: V3Language) => {
     if (nextLanguage === language) return;
 
-    const updateLanguage = () => setLanguageState(nextLanguage);
+    const updateLanguage = () => {
+      setLanguageState(nextLanguage);
+      // On the statically generated site each language has its own URL (/ and /en/); keep it in sync.
+      if (document.documentElement.dataset.langRoutes !== undefined) {
+        const { pathname, search, hash } = window.location;
+        const bare = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+        const next = nextLanguage === "en" ? `/en${bare === "/" ? "/" : bare}` : bare;
+        window.history.replaceState(window.history.state, "", next + search + hash);
+      }
+    };
     const transitionDocument = document as V3ViewTransitionDocument;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

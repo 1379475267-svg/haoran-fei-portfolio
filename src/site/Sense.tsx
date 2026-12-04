@@ -1,11 +1,11 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { links } from "./copy";
 import { useCopy, useReduced, useReveal, useVisible } from "./hooks";
 
 const STACK = ["Livox Mid-360", "Faster-LIO", "Diff-Planner", "PX4", "Jetson Orin NX", "ROS 1"];
 
-export default function Sense() {
+export default function Sense({ caseHref }: { caseHref?: string }) {
   const { t } = useCopy();
   const reduced = useReduced();
   const [view, setView] = useState<"field" | "perception">("field");
@@ -56,9 +56,15 @@ export default function Sense() {
           <ul className="stack mono">
             {STACK.map((item) => <li key={item}>{item}</li>)}
           </ul>
-          <a className="pill-link mono" href={links.nonconvex} target="_blank" rel="noopener noreferrer">
-            {t.sense.link}<ArrowUpRight aria-hidden="true" />
-          </a>
+          {caseHref ? (
+            <a className="pill-link mono" href={caseHref}>
+              {t.sense.caseLink}<ArrowRight aria-hidden="true" />
+            </a>
+          ) : (
+            <a className="pill-link mono" href={links.nonconvex} target="_blank" rel="noopener noreferrer">
+              {t.sense.link}<ArrowUpRight aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </section>

@@ -1,0 +1,186 @@
+---
+/**
+ * Case study: Nonconvex α, in the homepage's visual language.
+ * Only facts already published on the current site are stated. Haoran's own role, process
+ * details and next steps are visible TODO blocks for him to fill in — never invent them.
+ */
+import "../../../src/styles/site.css";
+import "../../../src/styles/site-mobile.css";
+import "../../../src/styles/ink.css";
+import "../styles/case.css";
+
+type Lang = "zh" | "en";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === "zh";
+const home = zh ? "/" : "/en/";
+const other = zh ? "/en/work/nonconvex-alpha/" : "/work/nonconvex-alpha/";
+const repo = "https://github.com/1379475267-svg/nonconvex-alpha-standard";
+
+const c = zh ? {
+  tag: "学生团队 / 激光雷达自主飞行",
+  lede: "一套学生团队研发的激光雷达自主飞行系统，涵盖定位建图、轨迹规划和飞行控制。这里是它的开发档案：一架教育科研无人机被恢复、测试，再一点点扩展。",
+  facts: [["时间", "2026.07"], ["状态", "团队研发中"]],
+  role: ["我的角色", "待补充"],
+  archive: ["档案", "飞行档案仓库"],
+  film: "实飞片段",
+  ch1: ["01", "要解决", "什么"],
+  ch1Body: "目标是理解并跑通一整条真实的激光雷达飞行链路：从定位建图，到轨迹规划，再到 PX4 飞行控制。",
+  ch2: ["02", "系统", "组成"],
+  chain: [["感知", "Livox Mid-360"], ["定位建图", "Faster-LIO"], ["轨迹规划", "Diff-Planner"], ["飞行控制", "PX4 / H743"]],
+  base: [["机载计算", "Jetson Orin NX"], ["框架", "ROS 1"], ["可视化", "RViz"]],
+  ch3: ["03", "我负责的", "部分"],
+  todoMine: ["待补充 · 请如实填写", ["你具体负责的模块或环节（例如某个节点、调参、硬件、测试、文档）", "你做出的具体改动或结果，最好附上 PR、提交或日志链接", "哪些是团队其他成员的成果，避免被读成你一个人完成"]],
+  ch4: ["04", "过", "程"],
+  process: ["先在仿真里测试路径、参数和恢复步骤，再做受控的实机验证。", "每次实验都通过基线、分支、合并请求和技术笔记留档，方便回看和复核。"],
+  todoProcess: ["待补充", ["一两个真实遇到的问题，以及当时怎么排查", "从仿真到实机之间踩过的坑"]],
+  fieldTag: "05 / 实飞与画面",
+  fieldTitle: "实飞与画面",
+  frames: [["RGB / 10FPS", "实飞片段"], ["LIDAR / DEPTH", "感知画面"]],
+  nowTag: "06 / 现状",
+  nowTitle: "现状",
+  now: "项目仍在团队研发中。完整的开发记录在飞行档案仓库里。",
+  todoNow: ["待补充", ["下一步计划", "可以公开的阶段性结果（如果有）"]],
+  exit: ["回到", "首页"],
+  next: "下一个：BirdNET",
+  lang: "EN",
+} : {
+  tag: "Student team / LiDAR autonomous flight",
+  lede: "A student-built LiDAR flight system for localization, mapping, trajectory planning and flight control. This is its development archive: an education and research drone being restored, tested and extended step by step.",
+  facts: [["Started", "Jul 2026"], ["Status", "Active team R&D"]],
+  role: ["My role", "To fill"],
+  archive: ["Archive", "Flight archive repo"],
+  film: "Flight footage",
+  ch1: ["01", "The ", "problem"],
+  ch1Body: "The goal is to understand and run a real LiDAR flight stack end to end: from localization and mapping through planning to PX4 control.",
+  ch2: ["02", "The ", "system"],
+  chain: [["Sensing", "Livox Mid-360"], ["Localization & mapping", "Faster-LIO"], ["Planning", "Diff-Planner"], ["Flight control", "PX4 / H743"]],
+  base: [["Onboard compute", "Jetson Orin NX"], ["Framework", "ROS 1"], ["Visualization", "RViz"]],
+  ch3: ["03", "My ", "part"],
+  todoMine: ["To fill · keep it accurate", ["The modules or stages you personally own (a node, tuning, hardware, testing, docs…)", "Concrete changes or results, ideally linked to PRs, commits or logs", "What teammates did, so it isn't read as your solo work"]],
+  ch4: ["04", "Pro", "cess"],
+  process: ["Paths, parameters and recovery steps are tested in simulation before controlled hardware validation.", "Every experiment stays reviewable through baselines, branches, pull requests and clear technical notes."],
+  todoProcess: ["To fill", ["One or two real problems and how you debugged them", "What broke between simulation and hardware"]],
+  fieldTag: "05 / Flight & perception",
+  fieldTitle: "Flight & perception",
+  frames: [["RGB / 10FPS", "Flight footage"], ["LIDAR / DEPTH", "Perception view"]],
+  nowTag: "06 / Where it stands",
+  nowTitle: "Where it stands",
+  now: "The project is still in active team development. The full record lives in the flight archive repository.",
+  todoNow: ["To fill", ["Next steps", "Any results that can be shared publicly"]],
+  exit: ["BACK", "HOME."],
+  next: "Next: BirdNET",
+  lang: "中",
+};
+const todo = (t: (string | string[])[]) => ({ label: t[0] as string, items: t[1] as string[] });
+---
+
+<div class="site" lang={zh ? "zh-CN" : "en"}>
+  <header class="nav case-nav">
+    <a class="nav-mark mono" href={home} aria-label="Haoran Fei">FHR<i aria-hidden="true"></i></a>
+    <span class="nav-where mono"><a href={`${home}#archive`}><b>WORK</b></a> Nonconvex α</span>
+    <div class="nav-actions">
+      <a class="nav-menu mono" href={other} hreflang={zh ? "en" : "zh-CN"} aria-label={zh ? "Switch to English" : "切换到中文"}>{c.lang}</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-open" aria-labelledby="case-title">
+      <div class="case-word" aria-hidden="true">LIDAR</div>
+      <p class="section-tag mono"><b>WORK</b> / {c.tag}</p>
+      <h1 id="case-title">Nonconvex <span>α</span></h1>
+      <p class="case-lede">{c.lede}</p>
+      <dl class="case-facts mono">
+        {c.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        <div><dt>{c.role[0]}</dt><dd class="is-todo">{c.role[1]}</dd></div>
+        <div><dt>{c.archive[0]}</dt><dd><a href={repo} target="_blank" rel="noopener noreferrer">{c.archive[1]} ↗</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="case-film" aria-label={c.film}>
+      <div class="sense-frame">
+        <video controls muted loop playsinline preload="metadata" poster="/projects/nonconvex-navigation.webp">
+          <source src="/projects/nonconvex-navigation.webm" type="video/webm" />
+          <source src="/projects/nonconvex-navigation.mp4" type="video/mp4" />
+          <track kind="descriptions" src="/projects/nonconvex-navigation.vtt" srclang="en" label="Description" />
+        </video>
+        <span class="frame-label mono">{c.film}</span>
+      </div>
+    </section>
+
+    <section class="case-paper">
+      <div class="case-paper-inner">
+        <article class="case-chapter">
+          <p class="section-tag mono"><b>{c.ch1[0]}</b></p>
+          <h2>{c.ch1[1]}<span>{c.ch1[2]}</span></h2>
+          <p>{c.ch1Body}</p>
+        </article>
+
+        <article class="case-chapter">
+          <p class="section-tag mono"><b>{c.ch2[0]}</b></p>
+          <h2>{c.ch2[1]}<span>{c.ch2[2]}</span></h2>
+          <ol class="case-chain">
+            {c.chain.map(([role, name]) => <li><span class="mono">{role}</span><strong>{name}</strong></li>)}
+          </ol>
+          <p class="case-base mono">{c.base.map(([k, v]) => <span>{k} <b>{v}</b></span>)}</p>
+        </article>
+
+        <article class="case-chapter">
+          <p class="section-tag mono"><b>{c.ch3[0]}</b></p>
+          <h2>{c.ch3[1]}<span>{c.ch3[2]}</span></h2>
+          <div class="case-todo"><span class="mono">{todo(c.todoMine).label}</span><ul>{todo(c.todoMine).items.map((i) => <li>{i}</li>)}</ul></div>
+        </article>
+
+        <article class="case-chapter">
+          <p class="section-tag mono"><b>{c.ch4[0]}</b></p>
+          <h2>{c.ch4[1]}<span>{c.ch4[2]}</span></h2>
+          {c.process.map((p) => <p>{p}</p>)}
+          <div class="case-todo"><span class="mono">{todo(c.todoProcess).label}</span><ul>{todo(c.todoProcess).items.map((i) => <li>{i}</li>)}</ul></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-field" aria-labelledby="field-title">
+      <div class="sense-word" aria-hidden="true">SENSE</div>
+      <p class="section-tag mono"><b>{c.fieldTag.split(" / ")[0]}</b> / {c.fieldTag.split(" / ")[1]}</p>
+      <h2 id="field-title">{c.fieldTitle}</h2>
+      <div class="case-frames">
+        <figure>
+          <div class="sense-frame">
+            <video controls muted loop playsinline preload="none" poster="/projects/nightflight-corridor.webp">
+              <source src="/projects/nightflight-corridor.webm" type="video/webm" />
+              <source src="/projects/nightflight-corridor.mp4" type="video/mp4" />
+            </video>
+            <span class="frame-label mono">{c.frames[0][0]}</span>
+          </div>
+          <figcaption class="mono">{c.frames[0][1]}</figcaption>
+        </figure>
+        <figure>
+          <div class="sense-frame" data-view="perception">
+            <img src="/projects/nightflight-perception.webp" alt={c.frames[1][1]} loading="lazy" decoding="async" />
+            <span class="frame-label mono">{c.frames[1][0]}</span>
+          </div>
+          <figcaption class="mono">{c.frames[1][1]}</figcaption>
+        </figure>
+      </div>
+
+      <div class="case-now">
+        <div>
+          <p class="section-tag mono"><b>{c.nowTag.split(" / ")[0]}</b> / {c.nowTag.split(" / ")[1]}</p>
+          <p class="status mono" style="margin-top: 1.2rem"><i aria-hidden="true"></i>{c.facts[1][1]}</p>
+          <p>{c.now}</p>
+        </div>
+        <div class="case-todo"><span class="mono">{todo(c.todoNow).label}</span><ul>{todo(c.todoNow).items.map((i) => <li>{i}</li>)}</ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="case-exit">
+    <p class="section-tag mono"><b>FHR</b> / Haoran Fei</p>
+    <a class="contact-title" href={home}><span>{c.exit[0]}</span><span>{c.exit[1]}</span></a>
+    <div class="contact-line mono">
+      <a href="https://github.com/birdnet-team/BirdNET-Analyzer/pull/1005" target="_blank" rel="noopener noreferrer">{c.next} ↗</a>
+      <a href="https://github.com/1379475267-svg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </footer>
+</div>

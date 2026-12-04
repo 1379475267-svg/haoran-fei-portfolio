@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import HeroCloud from "./HeroCloud";
 import { useCopy, useReduced } from "./hooks";
 import { useMusic } from "./music";
@@ -12,8 +12,14 @@ function shouldOpen() {
   return nav?.type !== "back_forward";
 }
 
+// useLayoutEffect warns during server rendering; it only matters in the browser.
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export function useOpening() {
-  const [open, setOpen] = useState(shouldOpen);
+  // Server-rendered HTML always shows the gate; the browser drops it before first paint
+  // when the visit is a deep link, a restored scroll position or back/forward navigation.
+  const [open, setOpen] = useState(true);
+  useBrowserLayoutEffect(() => { if (!shouldOpen()) setOpen(false); }, []);
   return { open, close: useCallback(() => setOpen(false), []) };
 }
 

@@ -13,7 +13,7 @@ import { MusicProvider } from "./site/music";
 import { copy } from "./site/copy";
 import useSmoothScroll from "./site/smooth";
 
-function Site() {
+function Site({ caseStudies }: { caseStudies: boolean }) {
   const { language } = useV3Language();
   const { open, close } = useOpening();
   const t = copy[language];
@@ -39,7 +39,7 @@ function Site() {
         <Hero opening={open} onEnter={close} />
         <Payload />
         <FieldKit />
-        <Sense />
+        <Sense caseHref={caseStudies ? `${language === "en" ? "/en" : ""}/work/nonconvex-alpha/` : undefined} />
         <Notes />
         <Archive />
         <BirdNet />
@@ -49,11 +49,12 @@ function Site() {
   );
 }
 
-export default function App() {
+/** `caseStudies` is set by the statically generated build, where /work/* pages exist. */
+export default function App({ lang = "zh", caseStudies = false }: { lang?: "zh" | "en"; caseStudies?: boolean }) {
   return (
-    <V3LanguageProvider>
+    <V3LanguageProvider initial={lang}>
       <MusicProvider>
-        <Site />
+        <Site caseStudies={caseStudies} />
       </MusicProvider>
     </V3LanguageProvider>
   );

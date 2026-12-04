@@ -44,6 +44,7 @@ export const copy = {
       perception: "感知画面",
       status: "团队研发中",
       link: "飞行档案",
+      caseLink: "阅读案例",
     },
     kit: {
       kicker: "器材平铺 / 2026.11.24",
@@ -125,6 +126,7 @@ export const copy = {
       perception: "Perception view",
       status: "Active team R&D",
       link: "Flight archive",
+      caseLink: "Read the case study",
     },
     kit: {
       kicker: "Knolling / 2026.11.24",
