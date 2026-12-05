@@ -545,3 +545,27 @@ body { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; text-renderi
 .contact-title { position: relative; }
 .contact-spark { position: absolute; right: 6%; top: 2%; width: 0.32em; height: 0.32em; color: var(--laser); stroke-width: 0.75; transform: rotate(10deg); }
 .contact-spark.small { right: 3%; top: 26%; width: 0.16em; height: 0.16em; transform: rotate(-12deg); opacity: 0.8; stroke-width: 1.4; }
+
+/* ---------- more hand-drawn accents ---------- */
+.tag-num { position: relative; display: inline-block; }
+.tag-ring { position: absolute; left: -0.5em; top: -0.42em; width: calc(100% + 1em); height: calc(100% + 0.84em); color: var(--laser); stroke-width: 4.2; }
+.notes .tag-ring, .birdnet .tag-ring { color: #b08a2e; }
+.hero-role { position: relative; display: inline-flex; align-items: center; }
+.hero-role-line { position: absolute; left: -0.2em; right: 2.4em; bottom: -0.55em; width: auto; height: 0.6em; color: var(--laser); stroke-width: 1.6; opacity: 0.85; }
+.hero-role-drone { width: 2em; height: 1.25em; margin-left: 0.6em; color: var(--laser); stroke-width: 2.2; opacity: 0.85; }
+.sense-title { position: relative; display: inline-block; }
+.sense-waves { position: absolute; right: -0.8em; top: -0.2em; width: 0.55em; height: 0.6em; color: var(--laser); stroke-width: 2; transform: rotate(-20deg); }
+.archive-list .row strong { position: relative; }
+.archive-underline { position: absolute; left: 0; bottom: -0.3em; width: min(100%, 9em); height: 0.32em; color: var(--laser); stroke-width: 2; }
+.archive-underline path { animation-duration: 600ms; }
+.pv-tape { position: absolute; z-index: 2; width: 5.5rem; height: 1.3rem; background: repeating-linear-gradient(90deg, rgba(212, 180, 108, 0.55) 0 6px, rgba(212, 180, 108, 0.38) 6px 12px);
+  clip-path: polygon(2% 8%, 98% 0, 100% 46%, 97% 100%, 3% 94%, 0 50%); pointer-events: none; }
+.pv-tape.tl { top: 0.7rem; left: -1rem; transform: rotate(-35deg); }
+.pv-tape.br { bottom: 0.9rem; right: -1rem; transform: rotate(-35deg); background: repeating-linear-gradient(90deg, rgba(196, 140, 120, 0.5) 0 6px, rgba(196, 140, 120, 0.34) 6px 12px); }
+.birdnet-title { position: relative; }
+.birdnet-bird { position: absolute; left: 1.45em; top: -0.24em; width: 0.42em; height: 0.35em; color: #8d6425; stroke-width: 2.4; }
+.birdnet-number { position: relative; overflow: visible; width: fit-content; }
+.bn-clip { overflow: hidden; }
+.birdnet-ring { position: absolute; left: -0.9rem; top: -0.6rem; width: calc(100% + 1.8rem); height: calc(100% + 1.4rem); color: var(--laser); stroke-width: 1.1; opacity: 0.9; }
+.contact-arrow { position: absolute; right: -4%; bottom: 6%; width: 0.5em; height: 0.27em; color: var(--laser); stroke-width: 0.7; transform: rotate(-8deg); opacity: 0.85; }
+@media (max-width: 899px) { .contact-arrow { display: none; } }

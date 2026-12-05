@@ -2,6 +2,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { links } from "./copy";
 import { useCopy, useReduced, useReveal, useVisible } from "./hooks";
+import SectionTag from "./SectionTag";
+import { DoodleWaves } from "./Sketch";
 
 const STACK = ["Livox Mid-360", "Faster-LIO", "Diff-Planner", "PX4", "Jetson Orin NX", "ROS 1"];
 
@@ -22,8 +24,8 @@ export default function Sense({ caseHref }: { caseHref?: string }) {
   }, [visible, view, reduced]);
 
   return (
-    <section className="sense" id="sense" ref={ref} data-in={seen || undefined} aria-labelledby="sense-title">
-      <div className="section-tag mono"><b>03</b> / {t.sense.kicker}</div>
+    <section className="sense" id="sense" ref={ref} data-in={seen || undefined} data-sketch={seen ? "on" : ""} aria-labelledby="sense-title">
+      <SectionTag n="03">{t.sense.kicker}</SectionTag>
 
 
       <div className="sense-word" aria-hidden="true" data-par="0.12">SENSE</div>
@@ -51,7 +53,7 @@ export default function Sense({ caseHref }: { caseHref?: string }) {
 
         <div className="sense-copy">
           <p className="status mono"><i aria-hidden="true" />{t.sense.status}</p>
-          <h2 id="sense-title">{t.sense.title}</h2>
+          <h2 id="sense-title" className="sense-title">{t.sense.title}<DoodleWaves className="sense-waves" delay={500} /></h2>
           <p>{t.sense.body}</p>
           <ul className="stack mono">
             {STACK.map((item) => <li key={item}>{item}</li>)}

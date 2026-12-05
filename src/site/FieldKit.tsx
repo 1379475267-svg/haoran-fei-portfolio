@@ -3,6 +3,7 @@ import { useCopy } from "./hooks";
 import { SketchCircle } from "./Sketch";
 
 import "./FieldKit.css";
+import SectionTag from "./SectionTag";
 
 const PHOTO = "./pc/fieldkit-detail.webp";
 
@@ -111,7 +112,7 @@ export default function FieldKit() {
   return (
     <section className="kit" id="field-kit" aria-labelledby="kit-title">
       <header className="kit-head">
-        <div className="section-tag mono"><b>02</b> / {t.kit.kicker}</div>
+        <SectionTag n="02">{t.kit.kicker}</SectionTag>
         <h2 id="kit-title" className="kit-title" data-par="0.05">{t.kit.title}</h2>
       </header>
 

@@ -69,3 +69,33 @@ export function DoodleSpark({ className = "", style, delay }: Props) {
     </svg>
   );
 }
+
+export function DoodleBird({ className = "", style, delay }: Props) {
+  // A small songbird facing right, perched on a twig.
+  return (
+    <svg className={`sketch doodle ${className}`} viewBox="0 0 48 40" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M3 21.4L12.2 20.6C13 14.8 18 11 24.6 11.2C27.4 6.4 33.4 5 36.8 8.8L42.4 10L37.4 12.6C38 19.4 32.8 25.8 24.2 26.8C17.6 27.6 12.6 26 10.2 23.8L3 21.4Z" />
+      <path pathLength={1} d="M15.4 18.8C20.2 16.8 25.8 17.8 29.2 21.8M33.4 9.4L33.6 9.8" />
+      <path pathLength={1} d="M21.8 26.8L20.8 32.6M26.4 26.4L27.4 32.6M12.6 33.4C21.6 32.4 32.4 32.8 42 34" />
+    </svg>
+  );
+}
+
+export function DoodleWaves({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch doodle ${className}`} viewBox="0 0 30 32" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M3 15.6C3.4 16.4 3.6 16.6 4.2 16.2M8 9.6C10.8 13 10.6 19.6 7.8 22.6" />
+      <path pathLength={1} d="M13.6 5.4C18.2 10.4 18 22 13.4 27" />
+      <path pathLength={1} d="M19.6 1.8C26.4 9 26.2 23.4 19.4 30.6" />
+    </svg>
+  );
+}
+
+export function SketchArrowLong({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch sketch-arrow-long ${className}`} viewBox="0 0 120 64" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M4 12C26 3.6 64 6 88 28C96 35.4 101 44 103.6 53" />
+      <path pathLength={1} d="M93.4 46.6C97.4 49 100.6 51.6 104.4 55.4C106 50.4 107.2 46 107.6 40.8" />
+    </svg>
+  );
+}

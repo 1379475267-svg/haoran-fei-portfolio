@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import HeroCloud from "./HeroCloud";
 import { useCopy, useReduced } from "./hooks";
 import { useMusic } from "./music";
+import { DoodleDrone, SketchUnderline } from "./Sketch";
 
 function shouldOpen() {
   if (typeof window === "undefined") return false;
@@ -99,8 +100,8 @@ export default function Hero({ opening, onEnter }: { opening: boolean; onEnter: 
       <canvas className="opening-dissolve" ref={dissolveRef} aria-hidden="true" />
       <h1 id="hero-title" className="sr-only">{lang === "zh" ? "费浩然 Haoran Fei" : "Haoran Fei"}</h1>
 
-      <div className="hero-hud" aria-hidden={opening || undefined}>
-        <span className="mono">{t.hero.role}</span>
+      <div className="hero-hud" aria-hidden={opening || undefined} data-sketch={!opening ? "on" : ""}>
+        <span className="mono hero-role">{t.hero.role}<SketchUnderline className="hero-role-line" delay={600} /><DoodleDrone className="hero-role-drone" delay={1100} /></span>
         <a className="mono hero-scroll" href="#payload" tabIndex={opening ? -1 : undefined}><span className="scroll-tick" aria-hidden="true" />{t.hero.scroll}</a>
       </div>
 

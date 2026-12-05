@@ -3,6 +3,7 @@ import { thoughts } from "../v3/thoughts";
 import { emphasizeThought } from "../v3/emphasizeThought";
 import { useCopy, useReveal } from "./hooks";
 import { DoodlePencil, SketchArrow, SketchUnderline } from "./Sketch";
+import SectionTag from "./SectionTag";
 
 export default function Notes() {
   const { t, lang } = useCopy();
@@ -21,7 +22,7 @@ export default function Notes() {
   return (
     <section className="notes" id="notes" ref={ref} data-sketch={seen ? "on" : ""} aria-labelledby="notes-title">
       <div className="notes-inner">
-        <div className="section-tag mono"><b>04</b> / {t.notes.kicker}</div>
+        <SectionTag n="04">{t.notes.kicker}</SectionTag>
         <h2 id="notes-title" className="notes-title">
           {t.notes.title}<span>.</span>
           <SketchUnderline className="notes-underline" delay={150} />

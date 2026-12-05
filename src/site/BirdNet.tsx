@@ -1,20 +1,22 @@
 import { ArrowUpRight, GitMerge } from "lucide-react";
 import { links } from "./copy";
 import { useCopy, useReveal } from "./hooks";
+import SectionTag from "./SectionTag";
+import { DoodleBird, SketchCircle } from "./Sketch";
 
 export default function BirdNet() {
   const { t, lang } = useCopy();
   const [ref, seen] = useReveal<HTMLElement>(0.2);
   const b = t.birdnet;
   return (
-    <section className="birdnet" id="open-source" ref={ref} data-in={seen || undefined} aria-labelledby="birdnet-title">
-      <div className="section-tag mono"><b>06</b> / {b.kicker}</div>
+    <section className="birdnet" id="open-source" ref={ref} data-in={seen || undefined} data-sketch={seen ? "on" : ""} aria-labelledby="birdnet-title">
+      <SectionTag n="06">{b.kicker}</SectionTag>
       <div className="birdnet-grid">
         <div className="birdnet-main">
           <img className="birdnet-logo" src="./brand/birdnet/logo-official-200.png" width={96} height={96}
             alt={lang === "zh" ? "BirdNET 官方标识：树枝上的蓝色几何鸟" : "Official BirdNET logo: a blue geometric bird on a branch"}
             loading="lazy" decoding="async" />
-          <h2 id="birdnet-title" className="birdnet-title" data-par="0.05">{b.title}</h2>
+          <h2 id="birdnet-title" className="birdnet-title" data-par="0.05">{b.title}<DoodleBird className="birdnet-bird" delay={500} /></h2>
           <p className="birdnet-body">{b.body}</p>
           <p className="birdnet-links mono">
             <a href={links.birdnetSite} target="_blank" rel="noopener noreferrer">{b.website}<ArrowUpRight aria-hidden="true" /></a>
@@ -24,7 +26,7 @@ export default function BirdNet() {
 
         <article className="birdnet-card" aria-label="BirdNET-Analyzer PR #1005">
           <header className="mono"><span>BirdNET-Analyzer</span><span className="merged"><GitMerge aria-hidden="true" />{b.merged}</span></header>
-          <div className="birdnet-number" aria-label={`14 ${b.count}`}><span>14</span></div>
+          <div className="birdnet-number" aria-label={`14 ${b.count}`}><div className="bn-clip"><span>14</span></div><SketchCircle className="birdnet-ring" delay={1100} /></div>
           <p className="mono">{b.count}</p>
           <div className="spectro" aria-hidden="true">
             {Array.from({ length: 48 }, (_, i) => (

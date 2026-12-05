@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useCopy, useReduced, useReveal, useScrollProgress, useVisible } from "./hooks";
 import { DoodleDrone, SketchCheck, SketchCircle } from "./Sketch";
+import SectionTag from "./SectionTag";
 
 export default function Payload() {
   const { t } = useCopy();
@@ -32,7 +33,7 @@ export default function Payload() {
           <span className="bracket bl" aria-hidden="true" /><span className="bracket br" aria-hidden="true" />
         </div>
 
-        <div className="section-tag mono"><b>01</b> / {t.payload.kicker}</div>
+        <SectionTag n="01">{t.payload.kicker}</SectionTag>
         <h2 id="payload-title" className="payload-title" aria-label={t.payload.title}>
           {t.payload.title.split("").map((char, index) => (
             <span key={index} style={{ ["--i" as string]: index }}>{char}</span>

@@ -3,6 +3,8 @@ import { useMemo, useState } from "react";
 import { projectCategories, projects, type Project } from "../data/profile";
 import { categoryLabel, getProjectLanguage } from "../v3/V3Language";
 import { useCopy, useReveal } from "./hooks";
+import SectionTag from "./SectionTag";
+import { SketchUnderline } from "./Sketch";
 
 const rel = (url?: string) => (!url ? "" : url.startsWith("/") ? `.${url}` : url);
 
@@ -44,7 +46,7 @@ export default function Archive() {
   return (
     <section className="archive" id="archive" ref={ref} data-in={seen || undefined} aria-labelledby="archive-title">
       <header className="archive-head">
-        <div className="section-tag mono"><b>05</b> / {l.kicker}</div>
+        <SectionTag n="05">{l.kicker}</SectionTag>
         <h2 id="archive-title" className="archive-title" data-par="0.05">{l.title}</h2>
         <p className="archive-lead mono">{list.length} {l.count}</p>
       </header>
@@ -71,7 +73,7 @@ export default function Archive() {
                   onClick={() => setOpen(isOpen ? null : p.id)}
                   onFocus={() => setHover(p.id)} onBlur={() => setHover(null)}>
                   <span className="mono num">{String(index + 1).padStart(2, "0")}</span>
-                  <strong>{p.title}</strong>
+                  <strong>{p.title}{isOpen && <SketchUnderline className="archive-underline" />}</strong>
                   <span className="mono cat">{categoryLabel[p.category]?.[lang] ?? p.category}</span>
                   <span className="mono plus" aria-hidden="true">{isOpen ? "−" : "+"}</span>
                 </button>
@@ -94,6 +96,7 @@ export default function Archive() {
         </ol>
 
         <aside className="archive-preview" aria-hidden="true" data-show={previewSrc ? true : undefined}>
+          <span className="pv-tape tl" /><span className="pv-tape br" />
           {previewSrc && <img key={previewSrc} src={previewSrc} alt="" loading="lazy" decoding="async" />}
           {preview && <span className="mono tag">{preview.title}</span>}
         </aside>
