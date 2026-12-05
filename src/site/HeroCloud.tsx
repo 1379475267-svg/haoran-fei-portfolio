@@ -184,7 +184,7 @@ export default function HeroCloud({ assembled, energy, reduced, onFontReady, onR
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const resolution = window.devicePixelRatio || 1;
+      const resolution = Math.min(window.devicePixelRatio || 1, 2);
       if (rect.width === width && rect.height === height && resolution === dpr) return;
       width = rect.width;
       height = rect.height;

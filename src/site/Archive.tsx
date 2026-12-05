@@ -79,7 +79,8 @@ export default function Archive() {
                 </button>
                 <div className="detail" id={`arch-${p.id}`} hidden={!isOpen}>
                   {isOpen && cover && (
-                    <img className="detail-img" src={cover} alt="" loading="lazy" decoding="async" />
+                    <span className="detail-shot"><span className="pv-tape tl" aria-hidden="true" />
+                      <img className="detail-img" src={cover} alt="" loading="lazy" decoding="async" /></span>
                   )}
                   <p>{copy.longDescription}</p>
                   <ul className="stack mono">{p.tech.map((x) => <li key={x}>{x}</li>)}</ul>

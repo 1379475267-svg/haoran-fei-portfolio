@@ -49,7 +49,7 @@ export default function Hero({ opening, onEnter }: { opening: boolean; onEnter: 
     if (!reduced && hint && canvas && context) {
       const { width, height } = canvas.getBoundingClientRect();
       const style = getComputedStyle(hint);
-      const ratio = window.devicePixelRatio || 1;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.scale(ratio, ratio);

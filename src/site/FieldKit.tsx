@@ -40,7 +40,7 @@ export default function FieldKit() {
       if (!image.complete || !image.naturalWidth) return;
       const { width, height } = stage.getBoundingClientRect();
       if (!width || !height) return;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);

@@ -26,9 +26,13 @@ export function useReveal<T extends HTMLElement>(amount = 0.2): [RefObject<T>, b
   useEffect(() => {
     const el = ref.current;
     if (!el || seen) return undefined;
+    // A tall element on a short screen (phone in landscape) may never reach `amount` of itself,
+    // so also count it as seen once it fills a good part of the viewport.
+    const steps = Array.from({ length: 21 }, (_, i) => i / 20);
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setSeen(true); observer.disconnect(); }
-    }, { threshold: amount });
+      const enough = entry.intersectionRatio >= amount || entry.intersectionRect.height >= window.innerHeight * 0.45;
+      if (entry.isIntersecting && enough) { setSeen(true); observer.disconnect(); }
+    }, { threshold: [...new Set([amount, ...steps])].sort() });
     observer.observe(el);
     return () => observer.disconnect();
   }, [amount, seen]);
