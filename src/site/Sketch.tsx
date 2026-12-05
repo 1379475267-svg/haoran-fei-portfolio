@@ -1,0 +1,71 @@
+// Hand-drawn ink marks used as accents on top of the main dark design.
+// Each path is drawn slightly wobbly on purpose; `pathLength={1}` lets CSS "draw" it in (see sketch.css).
+import type { CSSProperties } from "react";
+
+import "./sketch.css";
+
+type Props = { className?: string; style?: CSSProperties; delay?: number };
+
+const vars = (delay = 0, style?: CSSProperties) => ({ "--d": `${delay}ms`, ...style }) as CSSProperties;
+
+export function SketchCircle({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch sketch-circle ${className}`} viewBox="0 0 100 100" style={vars(delay, style)} aria-hidden="true" preserveAspectRatio="none">
+      <path pathLength={1} d="M54 7C79 5 96 24 94 50C92 76 72 94 47 93C21 92 5 73 7 47C9 23 29 7 58 11" />
+    </svg>
+  );
+}
+
+export function SketchCheck({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch sketch-check ${className}`} viewBox="0 0 24 24" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M3.5 13.2C5.6 14.6 7.4 16.6 9 19.4C12.3 12.4 16.4 7.2 21 3.6" />
+    </svg>
+  );
+}
+
+export function SketchUnderline({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch sketch-underline ${className}`} viewBox="0 0 200 14" style={vars(delay, style)} aria-hidden="true" preserveAspectRatio="none">
+      <path pathLength={1} d="M3 9C26 4 46 11 70 7.5S116 3.5 140 8 182 9.5 197 5" />
+    </svg>
+  );
+}
+
+export function SketchArrow({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch sketch-arrow ${className}`} viewBox="0 0 48 24" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M3 15C13 9 25 8.5 41 11.5" />
+      <path pathLength={1} d="M33.5 5.5C36.8 7.8 39.4 9.6 42.5 11.6C39.2 13.4 36.6 15.6 34 18.6" />
+    </svg>
+  );
+}
+
+export function DoodleDrone({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch doodle ${className}`} viewBox="0 0 64 40" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M23 20.5C27 17.6 37 17.4 41.4 20.6C41 24.6 36.4 26.4 32 26.3C27.4 26.2 23.2 24.4 23 20.5Z" />
+      <path pathLength={1} d="M24 20.5L12.5 12.2M40.6 20.3L51.6 12.4M24.4 23.6L13.2 30.6M39.8 23.6L51 30.4" />
+      <path pathLength={1} d="M4.5 11.6C8.6 9.6 15.8 9.8 20.6 11.8M43.6 11.6C48.2 9.7 55 9.9 59.6 11.9M5.2 31C9.6 29.2 16.4 29.4 21 31.4M43.2 31.2C47.6 29.3 54.6 29.5 59 31.4" />
+      <path pathLength={1} d="M30.2 26.6L28.8 32.6M34 26.6L35.4 32.4" />
+    </svg>
+  );
+}
+
+export function DoodlePencil({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch doodle ${className}`} viewBox="0 0 40 40" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M8.6 31.6L11 23.4L28.6 5.8C30.4 4.2 33.2 4.6 34.8 6.4C36.2 8 36.2 10.4 34.6 12L17 29.6L8.6 31.6Z" />
+      <path pathLength={1} d="M25.4 9L31.4 15M11 23.4C13.6 24 16.2 26.4 17 29.6" />
+      <path pathLength={1} d="M5 36.4C11 35 17.6 36.6 23.6 35.2" />
+    </svg>
+  );
+}
+
+export function DoodleSpark({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch doodle ${className}`} viewBox="0 0 32 32" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M16 3.5C16.8 11 18.6 14 28 15.8C18.8 17.4 16.8 20.4 16 28.6C15 20.6 13.2 17.6 4 16C13 14.2 15 11.2 16 3.5Z" />
+    </svg>
+  );
+}

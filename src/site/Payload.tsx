@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { useCopy, useReduced, useScrollProgress, useVisible } from "./hooks";
+import { useCopy, useReduced, useReveal, useScrollProgress, useVisible } from "./hooks";
+import { DoodleDrone, SketchCheck, SketchCircle } from "./Sketch";
 
 export default function Payload() {
   const { t } = useCopy();
@@ -8,6 +9,7 @@ export default function Payload() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const visible = useVisible(videoRef, "0px");
   useScrollProgress(ref);
+  const [logRef, logSeen] = useReveal<HTMLOListElement>(0.6);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -39,13 +41,30 @@ export default function Payload() {
 
         <div className="payload-copy">
           <p className="status mono"><i aria-hidden="true" />{t.payload.status}</p>
-          <p className="payload-lead">{t.payload.lead}</p>
+          <p className="payload-lead">{t.payload.lead}<DoodleDrone className="payload-drone" delay={200} /></p>
           <p className="payload-body">{t.payload.body}</p>
           <dl className="specs mono">
             {t.payload.specs.map(([label, value]) => (
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}
           </dl>
+          <ol className="build-log mono" ref={logRef} data-sketch={logSeen ? "on" : ""} aria-label={t.payload.log.label}>
+            {t.payload.log.stages.map((stage, index) => {
+              const date = "date" in stage ? (stage.date as string) : undefined;
+              return (
+                <li key={stage.name} data-state={stage.state} style={{ ["--i" as string]: index }}>
+                  <span className="build-log-bar" aria-hidden="true"><i /></span>
+                  <span className="build-log-name">
+                    <b>{String(index + 1).padStart(2, "0")}{stage.state === "next" && <SketchCircle className="build-log-ring" delay={300 + index * 180} />}</b>
+                    {stage.name}
+                    {stage.state === "done" && <SketchCheck className="build-log-check" delay={200 + index * 180} />}
+                  </span>
+                  {date && <time>{date}</time>}
+                  <span className="sr-only">{t.payload.log.states[stage.state]}</span>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>

@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { thoughts } from "../v3/thoughts";
 import { emphasizeThought } from "../v3/emphasizeThought";
-import { useCopy } from "./hooks";
+import { useCopy, useReveal } from "./hooks";
+import { DoodlePencil, SketchArrow, SketchUnderline } from "./Sketch";
 
 export default function Notes() {
   const { t, lang } = useCopy();
   const [open, setOpen] = useState<string | null>(null);
+  const [ref, seen] = useReveal<HTMLElement>(0.15);
   const entries = [...thoughts].sort((a, b) => b.date.localeCompare(a.date));
 
   useEffect(() => {
@@ -17,21 +19,27 @@ export default function Notes() {
   }, [entries]);
 
   return (
-    <section className="notes" id="notes" aria-labelledby="notes-title">
+    <section className="notes" id="notes" ref={ref} data-sketch={seen ? "on" : ""} aria-labelledby="notes-title">
       <div className="notes-inner">
         <div className="section-tag mono"><b>04</b> / {t.notes.kicker}</div>
-        <h2 id="notes-title">{t.notes.title}<span>.</span></h2>
+        <h2 id="notes-title" className="notes-title">
+          {t.notes.title}<span>.</span>
+          <SketchUnderline className="notes-underline" delay={150} />
+          <DoodlePencil className="notes-pencil" delay={700} />
+        </h2>
         {entries.map((entry) => {
           const tr = entry.translations[lang];
           const isOpen = open === entry.id;
           return (
             <article className="note" key={entry.id} data-open={isOpen || undefined}>
+              <span className="note-tape" aria-hidden="true" />
               <time className="mono" dateTime={entry.date}>{entry.displayDate?.[lang] ?? entry.date}</time>
               <h3>{tr.title}</h3>
               <p className="note-desc">{tr.description}</p>
               <button type="button" className="note-toggle mono" aria-expanded={isOpen} aria-controls={`note-${entry.id}`}
                 onClick={() => setOpen(isOpen ? null : entry.id)}>
                 {isOpen ? t.notes.close : t.notes.open}<span aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                {!isOpen && <SketchArrow className="note-arrow" delay={900} />}
               </button>
               <div className="note-body" id={`note-${entry.id}`} hidden={!isOpen}>
                 {tr.paragraphs.map((paragraph, i, all) => (

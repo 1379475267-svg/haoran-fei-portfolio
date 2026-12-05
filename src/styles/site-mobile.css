@@ -87,6 +87,11 @@
   .specs div { padding-block: 0.38rem; gap: 0.5rem; }
   .specs dt { color: var(--ink-2); }
   .specs dd { text-align: right; }
+  .build-log { gap: 0.3rem; margin-top: 0.2rem; }
+  .payload .build-log { font-size: 0.6rem; letter-spacing: 0.02em; }
+  .build-log li { gap: 0.35rem; }
+  .build-log-name { flex-direction: column; gap: 0.1em; }
+  .build-log time { margin-top: -0.2rem; font-size: 0.54rem; letter-spacing: -0.02em; white-space: nowrap; }
 
   @media (orientation: landscape) and (max-height: 550px) {
     .payload-sticky { --payload-minimum: 300px; }

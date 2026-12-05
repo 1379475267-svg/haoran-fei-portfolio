@@ -159,6 +159,19 @@ ol, ul { list-style: none; }
 .specs { display: grid; gap: 0; border-top: 1px solid var(--rule); }
 .specs div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
 .specs dt { color: var(--ink-3); }
+/* Build log: one segment per stage; finished segments fill in gold as the section scrolls in. */
+.build-log { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.build-log li { display: grid; gap: 0.55rem; align-content: start; color: var(--ink-3); }
+.build-log-bar { position: relative; height: 2px; background: var(--rule); overflow: hidden; }
+.build-log-bar i { position: absolute; inset: 0; background: var(--laser); transform-origin: left; transform: scaleX(0); }
+.build-log li[data-state="done"] .build-log-bar i { transform: scaleX(clamp(0, calc(var(--p) * 3 - 1 - var(--i) * 0.35), 1)); }
+.build-log li[data-state="next"] .build-log-bar i { transform: scaleX(0.35); animation: pulse 2s ease-in-out infinite; }
+.build-log-name { display: flex; gap: 0.45em; line-height: 1.35; }
+.build-log-name b { color: var(--ink-3); font-weight: 500; }
+.build-log li[data-state="done"] { color: var(--ink); }
+.build-log li[data-state="done"] .build-log-name b, .build-log li[data-state="next"] { color: var(--laser); }
+.build-log li[data-state="next"] .build-log-name b { color: var(--laser); }
+.build-log time { color: var(--ink-3); }
 
 /* SENSE */
 .sense { position: relative; padding: 9rem var(--gutter) 8rem; overflow: hidden; background: var(--bg-2); }
@@ -504,3 +517,31 @@ body { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; text-renderi
   margin-top: 0.9rem;
   min-height: 36px;
 }
+
+/* ---------- hand-drawn accents (paper notebook for 随笔) ---------- */
+.notes { position: relative; overflow: hidden;
+  background-image: repeating-linear-gradient(180deg, transparent 0 calc(2.2rem - 1px), rgba(60, 90, 120, 0.075) calc(2.2rem - 1px) 2.2rem);
+  background-position: 0 1.2rem; }
+.notes-inner { position: relative; }
+.notes-inner::before { content: ""; position: absolute; top: -9rem; bottom: -8rem; left: -2.4rem; width: 3px;
+  border-left: 1px solid rgba(196, 92, 72, 0.32); border-right: 1px solid rgba(196, 92, 72, 0.2); pointer-events: none; }
+.notes-title { position: relative; display: inline-block; }
+.notes-underline { position: absolute; left: -0.1em; right: 0.2em; bottom: -0.32em; width: auto; height: 0.32em; color: #b08a2e; stroke-width: 2.3; }
+.notes-pencil { position: absolute; right: -1.15em; top: -0.05em; width: 0.6em; height: 0.6em; color: #6f5a3a; stroke-width: 2.2; transform: rotate(8deg); }
+.note { position: relative; }
+.note-tape { position: absolute; top: -0.7rem; left: 1.2rem; width: 5.5rem; height: 1.35rem; transform: rotate(-3deg);
+  background: repeating-linear-gradient(90deg, rgba(212, 180, 108, 0.42) 0 6px, rgba(212, 180, 108, 0.3) 6px 12px);
+  clip-path: polygon(2% 8%, 98% 0, 100% 46%, 97% 100%, 3% 94%, 0 50%); opacity: 0.85; }
+.note:nth-of-type(even) .note-tape { left: auto; right: 1.4rem; transform: rotate(2.5deg); background: repeating-linear-gradient(90deg, rgba(150, 180, 160, 0.45) 0 6px, rgba(150, 180, 160, 0.3) 6px 12px); }
+.note-arrow { width: 2.2rem; height: 1.1rem; margin-left: -0.2rem; color: #b08a2e; stroke-width: 2.6; transition: transform 300ms var(--ease); }
+.note-toggle:hover .note-arrow { transform: translateX(5px) rotate(-4deg); }
+@media (max-width: 760px) { .notes-inner::before { left: -0.75rem; } .notes-pencil { right: -1.05em; } }
+
+/* ---------- hand-drawn accents (payload) ---------- */
+.payload-drone { width: 1.5em; height: 0.95em; margin-left: 0.4em; vertical-align: -0.05em; color: var(--laser); stroke-width: 2.4; opacity: 0.9; }
+.build-log-name b { position: relative; }
+.build-log-ring { position: absolute; left: -0.45em; top: -0.42em; width: calc(100% + 0.9em); height: calc(100% + 0.84em); color: var(--laser); stroke-width: 4.5; }
+.build-log-check { flex: none; width: 1.05em; height: 1.05em; margin-left: 0.1em; color: var(--laser); stroke-width: 3; }
+.contact-title { position: relative; }
+.contact-spark { position: absolute; right: 6%; top: 2%; width: 0.32em; height: 0.32em; color: var(--laser); stroke-width: 0.75; transform: rotate(10deg); }
+.contact-spark.small { right: 3%; top: 26%; width: 0.16em; height: 0.16em; transform: rotate(-12deg); opacity: 0.8; stroke-width: 1.4; }

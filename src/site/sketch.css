@@ -1,0 +1,13 @@
+/* Hand-drawn accents. Ink colour follows `color`; marks draw themselves in when their
+   section is revealed (data-in / data-sketch on an ancestor) or immediately when standalone.
+   Stroke widths are in each SVG's own viewBox units: non-scaling-stroke breaks pathLength-based
+   drawing in Chromium and leaves big marks half drawn. */
+.sketch { display: inline-block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.sketch path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sketch-draw 900ms cubic-bezier(.55, .1, .3, 1) var(--d, 0ms) forwards; }
+.sketch path + path { animation-delay: calc(var(--d, 0ms) + 260ms); }
+.sketch path + path + path { animation-delay: calc(var(--d, 0ms) + 480ms); }
+.sketch path + path + path + path { animation-delay: calc(var(--d, 0ms) + 640ms); }
+/* Inside a section that reveals on scroll, wait until it is in view. */
+[data-sketch]:not([data-sketch="on"]) .sketch path { animation: none; }
+@keyframes sketch-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sketch path { animation: none; stroke-dashoffset: 0; } [data-sketch] .sketch path { stroke-dashoffset: 0; } }

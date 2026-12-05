@@ -1,17 +1,21 @@
 import { ArrowUpRight, Github } from "lucide-react";
 import { links } from "./copy";
-import { useCopy, useReduced } from "./hooks";
+import { useCopy, useReduced, useReveal } from "./hooks";
+import { DoodleSpark } from "./Sketch";
 import QrCloud from "./QrCloud";
 
 export default function Contact() {
   const { t, lang } = useCopy();
   const reduced = useReduced();
   const c = t.contact;
+  const [titleRef, titleSeen] = useReveal<HTMLHeadingElement>(0.4);
   return (
     <footer className="contact" id="contact" aria-labelledby="contact-title">
       <div className="section-tag mono"><b>07</b> / {c.kicker}</div>
-      <h2 id="contact-title" className="contact-title" aria-label={c.title.join("")} data-par="0.06">
+      <h2 id="contact-title" className="contact-title" ref={titleRef} data-sketch={titleSeen ? "on" : ""} aria-label={c.title.join("")} data-par="0.06">
         <span>{c.title[0]}</span><span>{c.title[1]}</span>
+        <DoodleSpark className="contact-spark" delay={400} />
+        <DoodleSpark className="contact-spark small" delay={750} />
       </h2>
       <div className="qr-row">
         {[

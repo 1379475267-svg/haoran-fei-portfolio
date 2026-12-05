@@ -100,3 +100,9 @@
   .kit-spread .kit-legend { column-gap: .5rem; }
   .kit-spread .kit-legend button { grid-template-columns: 1rem minmax(0, 1fr); }
 }
+
+/* Hand-drawn ring around the part being looked at. */
+.kit-ring { position: absolute; z-index: 1; left: var(--ring-x); top: var(--ring-y); width: calc(var(--lens-radius) * 2 + 1.2rem); height: calc(var(--lens-radius) * 1.7 + 1rem);
+  transform: translate(-50%, -50%) rotate(-7deg); color: var(--laser); stroke-width: 1.05; filter: drop-shadow(0 1px 2px #0008); }
+.kit-ring path { animation-duration: 520ms; }
+.kit-label { z-index: 2; }

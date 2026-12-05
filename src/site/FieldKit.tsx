@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import { useCopy } from "./hooks";
+import { SketchCircle } from "./Sketch";
 
 import "./FieldKit.css";
 
@@ -124,6 +125,10 @@ export default function FieldKit() {
             <canvas ref={canvasRef} className="kit-dots" aria-hidden="true" />
             <img ref={photoRef} className="kit-original" src={PHOTO}
               alt={t.kit.alt} width={2000} height={1120} loading="lazy" decoding="async" />
+            {current && (
+              <SketchCircle key={current.id} className="kit-ring"
+                style={{ "--ring-x": `${current.x}%`, "--ring-y": `${current.y}%` } as CSSProperties} />
+            )}
             {current && (
               <span className="kit-label" aria-hidden="true" style={{ "--label-x": `${current.x}%`, "--label-y": `${current.y}%` } as CSSProperties}>
                 <b>{current.code}</b>{current.name}

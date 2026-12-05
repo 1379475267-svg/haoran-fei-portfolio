@@ -5,6 +5,10 @@ import { useMusic } from "./music";
 
 function shouldOpen() {
   if (typeof window === "undefined") return false;
+  // Decided by an inline <head> script (Astro Base layout) before the server-rendered page
+  // can be scrolled; checking scrollY at hydration would skip the gate after an early swipe.
+  const early = (window as { __fhrOpening?: unknown }).__fhrOpening;
+  if (typeof early === "boolean") return early;
   if (new URLSearchParams(window.location.search).get("intro") === "1") return true;
   if (window.location.hash && window.location.hash !== "#home") return false;
   if (window.scrollY > 0) return false;

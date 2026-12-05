@@ -1,5 +1,54 @@
-/* Palette for the live particle edition. */
+/* Palette: warm ink black (2026-12-06). The previous dark-green palette is kept below,
+   reachable with ?palette=green for side-by-side comparison. */
 :root {
+  --bg: #14120f;
+  --bg-2: #1e1b17;
+  --ink: #f2efe7;
+  --ink-2: #cbc5b8;
+  --ink-3: #a69e90;
+  --rule: rgb(226 214 192 / 16%);
+  --forest: #2e2820;
+  --shade: #100e0c;
+  --tinted-glass: rgb(20 18 15 / 94%);
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 37%, rgb(88 70 46 / 38%), transparent 64%),
+    linear-gradient(155deg, var(--shade), #1c1915 65%, var(--bg));
+}
+.payload-sticky { background-color: var(--bg); }
+.kit {
+  background: linear-gradient(125deg, var(--bg), #27221b 58%, #1d1a16);
+}
+.sense {
+  background: linear-gradient(155deg, #1d1a16, #25211b 48%, var(--bg));
+}
+.archive {
+  background: radial-gradient(ellipse at 78% 17%, #2b261e, transparent 68%),
+              linear-gradient(160deg, #1c1915, var(--shade));
+}
+.contact {
+  background: linear-gradient(155deg, var(--forest), #1d1a15 45%, var(--shade));
+}
+.nav {
+  background: linear-gradient(to bottom, var(--tinted-glass), rgb(20 18 15 / 74%) 68%, transparent);
+}
+.nav-menu, .hang-tag, .frame-label, .archive-preview .tag { background-color: var(--tinted-glass); }
+.menu { background: rgb(20 18 15 / 97%); }
+.sense-tabs { background: rgb(24 21 17 / 90%); }
+.archive-preview { background-color: #1c1915; }
+.birdnet-card { background: linear-gradient(125deg, #2b251d, #17140f); }
+.notes, .birdnet { --ink-3: #6e665a; }
+.birdnet-card { --ink-3: #a69e90; }
+@media (max-width: 640px), (max-height: 550px) and (orientation: landscape) and (pointer: coarse) {
+  .nav { background: var(--tinted-glass); }
+  .hero { background: radial-gradient(ellipse at 83% 40%, #2c261d, transparent 74%), var(--shade); }
+}
+
+
+/* ---- previous dark-green palette, only with ?palette=green ---- */
+html[data-palette="green"] {
   --bg: #101713;
   --bg-2: #1a211e;
   --ink: #f2efe7;
@@ -11,38 +60,38 @@
   --tinted-glass: rgb(15 23 19 / 94%);
 }
 
-.hero {
+html[data-palette="green"] .hero {
   background:
     radial-gradient(ellipse at 80% 37%, rgb(52 78 63 / 43%), transparent 64%),
     linear-gradient(155deg, var(--shade), #18211d 65%, var(--bg));
 }
-.payload-sticky { background-color: var(--bg); }
-.kit {
+html[data-palette="green"] .payload-sticky { background-color: var(--bg); }
+html[data-palette="green"] .kit {
   background: linear-gradient(125deg, var(--bg), #202e26 58%, #19241e);
 }
-.sense {
+html[data-palette="green"] .sense {
   background: linear-gradient(155deg, #19241e, #202b25 48%, var(--bg));
 }
-.archive {
+html[data-palette="green"] .archive {
   background: radial-gradient(ellipse at 78% 17%, #25332b, transparent 68%),
               linear-gradient(160deg, #19231e, var(--shade));
 }
-.contact {
+html[data-palette="green"] .contact {
   background: linear-gradient(155deg, var(--forest), #18241e 45%, var(--shade));
 }
-.nav {
+html[data-palette="green"] .nav {
   background: linear-gradient(to bottom, var(--tinted-glass), rgb(15 23 19 / 74%) 68%, transparent);
 }
-.nav-menu, .hang-tag, .frame-label, .archive-preview .tag { background-color: var(--tinted-glass); }
-.menu { background: rgb(15 23 19 / 97%); }
-.sense-tabs { background: rgb(17 26 21 / 90%); }
-.archive-preview { background-color: #18201b; }
-.birdnet-card { background: linear-gradient(125deg, #24342b, #151e19); }
-.notes, .birdnet { --ink-3: #66705f; }
-.birdnet-card { --ink-3: #a1aa9d; }
+html[data-palette="green"] .nav-menu, html[data-palette="green"] .hang-tag, html[data-palette="green"] .frame-label, html[data-palette="green"] .archive-preview .tag { background-color: var(--tinted-glass); }
+html[data-palette="green"] .menu { background: rgb(15 23 19 / 97%); }
+html[data-palette="green"] .sense-tabs { background: rgb(17 26 21 / 90%); }
+html[data-palette="green"] .archive-preview { background-color: #18201b; }
+html[data-palette="green"] .birdnet-card { background: linear-gradient(125deg, #24342b, #151e19); }
+html[data-palette="green"] .notes, html[data-palette="green"] .birdnet { --ink-3: #66705f; }
+html[data-palette="green"] .birdnet-card { --ink-3: #a1aa9d; }
 @media (max-width: 640px), (max-height: 550px) and (orientation: landscape) and (pointer: coarse) {
-  .nav { background: var(--tinted-glass); }
-  .hero { background: radial-gradient(ellipse at 83% 40%, #24352b, transparent 74%), var(--shade); }
+  html[data-palette="green"] .nav { background: var(--tinted-glass); }
+  html[data-palette="green"] .hero { background: radial-gradient(ellipse at 83% 40%, #24352b, transparent 74%), var(--shade); }
 }
 
 @media (min-width: 900px) {

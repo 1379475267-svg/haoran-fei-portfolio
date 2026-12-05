@@ -15,7 +15,7 @@
   padding: clamp(8rem, 16vw, 12rem) var(--gutter) clamp(3rem, 6vw, 5rem);
   background:
     radial-gradient(ellipse at 80% 30%, rgb(52 78 63 / 43%), transparent 64%),
-    linear-gradient(155deg, var(--shade), #18211d 65%, var(--bg));
+    linear-gradient(155deg, var(--shade), #1c1915 65%, var(--bg));
 }
 .case-word {
   position: absolute;
@@ -79,7 +79,7 @@
 .case-todo ul { display: grid; gap: .3rem; padding-left: 1.1rem; list-style: disc; }
 
 /* Field: footage and status, back in the forest light. */
-.case-field { position: relative; overflow: hidden; padding: clamp(6rem, 11vw, 9rem) var(--gutter); background: linear-gradient(125deg, var(--bg), #202e26 58%, #19241e); }
+.case-field { position: relative; overflow: hidden; padding: clamp(6rem, 11vw, 9rem) var(--gutter); background: linear-gradient(125deg, var(--bg), #27221b 58%, #1d1a16); }
 .case-field h2 { margin-top: 1rem; font: 800 clamp(2.4rem, 5vw, 4.6rem)/1 var(--f-display); letter-spacing: -.03em; }
 .case-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
 .case-frames figure { margin: 0; display: grid; gap: .7rem; }
@@ -92,7 +92,7 @@
 .case-now .case-todo > .mono { color: var(--laser); }
 
 /* Exit: the contact headline, pointing home. */
-.case-exit { padding: clamp(5rem, 10vw, 8rem) var(--gutter) 2rem; background: linear-gradient(155deg, var(--forest), #18241e 45%, var(--shade)); }
+.case-exit { padding: clamp(5rem, 10vw, 8rem) var(--gutter) 2rem; background: linear-gradient(155deg, var(--forest), #1d1a15 45%, var(--shade)); }
 .case-exit a.contact-title { margin: 1.5rem 0 3rem; transition: color .4s; }
 .case-exit a.contact-title:hover span:first-child { color: var(--laser); }
 .case-exit .contact-line { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--ink-3); }

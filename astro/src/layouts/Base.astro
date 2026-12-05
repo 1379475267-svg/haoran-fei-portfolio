@@ -35,7 +35,7 @@ const at = (l: Lang) => new URL(l === "en" ? `/en${path === "/" ? "/" : path}` :
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#101713" />
+    <meta name="theme-color" content="#14120f" />
     <title>{title ?? m.title}</title>
     <meta name="description" content={description ?? m.description} />
     <link rel="canonical" href={at(lang)} />
@@ -52,8 +52,23 @@ const at = (l: Lang) => new URL(l === "en" ? `/en${path === "/" ? "/" : path}` :
     <meta property="og:image" content={new URL(ogImage, site).href} />
     <meta property="og:locale" content={m.locale} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // ?palette=green shows the previous dark-green palette, for comparison while the new one is reviewed.
+      try { if (new URLSearchParams(location.search).get("palette") === "green") document.documentElement.dataset.palette = "green"; } catch (e) {}
+    </script>
+    <script is:inline>
+      // Decide the "Press to enter" gate before the page can scroll (same rules as Hero's shouldOpen).
+      (() => {
+        try {
+          const nav = performance.getEntriesByType("navigation")[0];
+          window.__fhrOpening = new URLSearchParams(location.search).get("intro") === "1"
+            || (!(location.hash && location.hash !== "#home") && (!nav || nav.type !== "back_forward"));
+        } catch (e) {}
+      })();
+    </script>
     <style is:inline>
-      html { background: #101713; }
+      html { background: #14120f; }
+      html[data-palette="green"] { background: #101713; }
       .opening-preboot { position: fixed; top: 50%; left: 50%; width: min(45vw, 11rem); height: 2px; transform: translate(-50%, -50%); accent-color: #d4b46c; }
     </style>
   </head>

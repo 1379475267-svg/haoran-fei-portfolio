@@ -35,6 +35,18 @@ export const copy = {
         ["状态", "机架组装完成"],
         ["下一步", "动力测试与首飞"],
       ],
+      // Build log: update `state` (done / next / todo) and add an optional `date` ("2026.12") as work progresses.
+      log: {
+        label: "造机日志",
+        states: { done: "已完成", next: "下一步", todo: "未开始" },
+        stages: [
+          { name: "机架组装", state: "done", date: "2026.12.05" },
+          { name: "动力与电池就位", state: "done", date: "2026.12.05" },
+          { name: "动力测试", state: "next" },
+          { name: "首飞", state: "todo" },
+          { name: "感知与飞控集成", state: "todo" },
+        ],
+      },
     },
     sense: {
       kicker: "学生团队 / 激光雷达自主飞行",
@@ -117,6 +129,17 @@ export const copy = {
         ["Status", "Frame assembled"],
         ["Next", "Power tests & first flight"],
       ],
+      log: {
+        label: "Build log",
+        states: { done: "done", next: "next", todo: "not started" },
+        stages: [
+          { name: "Frame assembly", state: "done", date: "2026.12.05" },
+          { name: "Power & batteries in place", state: "done", date: "2026.12.05" },
+          { name: "Power tests", state: "next" },
+          { name: "First flight", state: "todo" },
+          { name: "Perception & flight control", state: "todo" },
+        ],
+      },
     },
     sense: {
       kicker: "Student team / LiDAR autonomous flight",
