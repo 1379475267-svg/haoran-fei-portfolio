@@ -155,6 +155,10 @@ const copy = {
 } as const;
 
 const chineseProjectCopy: Record<string, { longDescription: string; coverLabel: string }> = {
+  "xiaochaopu": {
+    longDescription: "为校园里的小抄铺做的下单网站：顾客粘贴文字或上传原文件，选字迹和纸张，价格边填边算；下单后有实时更新的进度页和订单小票，店主在后台接单、更新状态。整套界面是手绘风格。",
+    coverLabel: "网站 / 校园小店",
+  },
   "deadtime": {
     "longDescription": "读取英雄联盟玩家状态，在死亡后切换到已有窗口、复活时返回游戏；主动切换窗口会取消自动返回。",
     "coverLabel": "WINDOWS 桌面工具 / v0.1 测试版"

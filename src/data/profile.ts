@@ -131,6 +131,24 @@ export const ribbonItems = [
 
 export const projects: Project[] = [
   {
+    id: "xiaochaopu",
+    title: "小抄铺",
+    category: "Web",
+    tagline: "An ordering site for a small campus shop.",
+    description: "Customers paste text or upload a file, pick a style and paper, and follow the order live.",
+    longDescription:
+      "An ordering site for 小抄铺, a small campus shop that turns digital documents into paper copies. Customers paste text or upload the original file, choose a handwriting style and paper, and see the price as they type; each order gets a live progress page and a receipt, and the owners run everything from a small admin page. The whole interface is hand-drawn.",
+    tech: ["FastAPI", "SQLite", "JavaScript", "nginx"],
+    coverType: "game",
+    featured: false,
+    github: "",
+    demo: "",
+    coverPoster: "./media/xiaochaopu-preview.webp",
+    coverLabel: "WEB / CAMPUS SHOP",
+    period: "CAMPUS PROJECT · DEC 2026",
+    status: "IN USE · DEC 2026",
+  },
+  {
     "id": "deadtime",
     "title": "DeadTime",
     "category": "Tool",
