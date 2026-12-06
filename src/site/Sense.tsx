@@ -1,9 +1,9 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { InkArrowRight, InkArrowUpRight } from "./InkIcon";
 import { useEffect, useRef, useState } from "react";
 import { links } from "./copy";
 import { useCopy, useReduced, useReveal, useVisible } from "./hooks";
 import SectionTag from "./SectionTag";
-import { DoodleWaves } from "./Sketch";
+import { DoodleWaves, SketchUnderline } from "./Sketch";
 
 const STACK = ["Livox Mid-360", "Faster-LIO", "Diff-Planner", "PX4", "Jetson Orin NX", "ROS 1"];
 
@@ -45,7 +45,8 @@ export default function Sense({ caseHref }: { caseHref?: string }) {
           <div className="sense-tabs mono" role="tablist" aria-label={t.sense.title}>
             {(["field", "perception"] as const).map((key) => (
               <button key={key} type="button" role="tab" aria-selected={view === key} onClick={() => setView(key)}>
-                {key === "field" ? t.sense.field : t.sense.perception}
+                <span className="sense-tab-label">{key === "field" ? t.sense.field : t.sense.perception}
+                  {view === key && <SketchUnderline key={view} className="sense-tab-line" />}</span>
               </button>
             ))}
           </div>
@@ -60,11 +61,11 @@ export default function Sense({ caseHref }: { caseHref?: string }) {
           </ul>
           {caseHref ? (
             <a className="pill-link mono" href={caseHref}>
-              {t.sense.caseLink}<ArrowRight aria-hidden="true" />
+              {t.sense.caseLink}<InkArrowRight />
             </a>
           ) : (
             <a className="pill-link mono" href={links.nonconvex} target="_blank" rel="noopener noreferrer">
-              {t.sense.link}<ArrowUpRight aria-hidden="true" />
+              {t.sense.link}<InkArrowUpRight />
             </a>
           )}
         </div>

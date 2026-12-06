@@ -61,8 +61,18 @@ const at = (l: Lang) => new URL(l === "en" ? `/en${path === "/" ? "/" : path}` :
       (() => {
         try {
           const nav = performance.getEntriesByType("navigation")[0];
+          // A #section link skips the gate only when it comes from this site; typed, scanned or shared
+          // links (address-bar autocomplete keeps the last #section) still get the gate, then scroll there.
+          let fromSite = false;
+          try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+          const deep = !!location.hash && location.hash !== "#home" && fromSite;
           window.__fhrOpening = new URLSearchParams(location.search).get("intro") === "1"
-            || (!(location.hash && location.hash !== "#home") && (!nav || nav.type !== "back_forward"));
+            || (!deep && (!nav || nav.type !== "back_forward"));
+          // Behind the gate, hold the #section back so the browser doesn't jump there under it.
+          if (window.__fhrOpening && location.hash && location.hash !== "#home") {
+            window.__fhrHash = location.hash.slice(1);
+            history.replaceState(history.state, "", location.pathname + location.search);
+          }
         } catch (e) {}
       })();
     </script>

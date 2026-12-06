@@ -22,6 +22,26 @@ export function scrollToTarget(target: number | HTMLElement, opts?: { duration?:
   window.scrollTo({ top, behavior: opts?.immediate ? "auto" : "smooth" });
 }
 
+/** Run a change that resizes content above `el`, then scroll so `el` stays where the reader saw it. */
+export function keepInPlace(el: HTMLElement | null, change: () => void) {
+  const before = el?.getBoundingClientRect().top;
+  change();
+  if (!el || before === undefined) return;
+  requestAnimationFrame(() => {
+    const shift = el.getBoundingClientRect().top - before;
+    if (Math.abs(shift) > 2) scrollToTarget(window.scrollY + shift, { immediate: true });
+  });
+}
+
+/** Bring `el` into view below the fixed nav if it is mostly off screen. */
+export function revealIfHidden(el: HTMLElement | null, gap = 84) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  if (r.top >= gap - 8 && r.bottom <= window.innerHeight) return;
+  if (r.top >= gap && r.top < window.innerHeight * 0.5) return;
+  scrollToTarget(window.scrollY + r.top - gap, { duration: 0.7 });
+}
+
 /** Inertial smooth scrolling, scroll-linked parallax and staggered reveals for the whole page. */
 export default function useSmoothScroll() {
   useEffect(() => {

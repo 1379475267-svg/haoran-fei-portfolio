@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
-import { useCopy } from "./hooks";
-import { SketchCircle } from "./Sketch";
+import { useCopy, useReveal } from "./hooks";
+import { revealIfHidden } from "./smooth";
+import { SketchCircle, DoodleLens } from "./Sketch";
 
 import "./FieldKit.css";
 import SectionTag from "./SectionTag";
@@ -15,6 +16,7 @@ export default function FieldKit() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
+  const [headRef, headSeen] = useReveal<HTMLElement>(0.4);
   const [selected, setSelected] = useState<Lens | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [pointerItem, setPointerItem] = useState<string | null | undefined>();
@@ -111,9 +113,9 @@ export default function FieldKit() {
 
   return (
     <section className="kit" id="field-kit" aria-labelledby="kit-title">
-      <header className="kit-head">
+      <header className="kit-head" ref={headRef} data-sketch={headSeen ? "on" : ""}>
         <SectionTag n="02">{t.kit.kicker}</SectionTag>
-        <h2 id="kit-title" className="kit-title" data-par="0.05">{t.kit.title}</h2>
+        <h2 id="kit-title" className="kit-title" data-par="0.05">{t.kit.title}<DoodleLens className="kit-lens" delay={400} /></h2>
       </header>
 
       <div className="kit-spread">
@@ -149,7 +151,12 @@ export default function FieldKit() {
                 onPointerLeave={() => setPreview(null)}
                 onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setPreview(item.id); }}
                 onBlur={() => setPreview(null)}
-                onClick={() => { setPreview(null); toggleLens({ x: item.x, y: item.y, itemId: item.id }); }}>
+                onClick={() => {
+                  setPreview(null);
+                  const picking = selected?.itemId !== item.id;
+                  toggleLens({ x: item.x, y: item.y, itemId: item.id });
+                  if (picking) requestAnimationFrame(() => revealIfHidden(stageRef.current));
+                }}>
                 <span className="kit-code">{item.code}</span>
                 <strong>{item.name}</strong>
                 {item.note && <small>{item.note}</small>}

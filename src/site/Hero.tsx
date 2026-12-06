@@ -2,7 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import HeroCloud from "./HeroCloud";
 import { useCopy, useReduced } from "./hooks";
 import { useMusic } from "./music";
-import { DoodleDrone, SketchUnderline } from "./Sketch";
+import OpeningInk, { INK_MS } from "./OpeningInk";
+import { DoodleDrone, SketchArrowDown, SketchCircle, SketchUnderline } from "./Sketch";
 
 function shouldOpen() {
   if (typeof window === "undefined") return false;
@@ -11,7 +12,9 @@ function shouldOpen() {
   const early = (window as { __fhrOpening?: unknown }).__fhrOpening;
   if (typeof early === "boolean") return early;
   if (new URLSearchParams(window.location.search).get("intro") === "1") return true;
-  if (window.location.hash && window.location.hash !== "#home") return false;
+  let fromSite = false;
+  try { fromSite = !!document.referrer && new URL(document.referrer).origin === window.location.origin; } catch { /* bad referrer */ }
+  if (window.location.hash && window.location.hash !== "#home" && fromSite) return false;
   if (window.scrollY > 0) return false;
   const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
   return nav?.type !== "back_forward";
@@ -34,15 +37,20 @@ export default function Hero({ opening, onEnter }: { opening: boolean; onEnter: 
   const music = useMusic();
   const [loaded, setLoaded] = useState(1);
   const [ready, setReady] = useState(false);
+  const [written, setWritten] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const hintRef = useRef<HTMLSpanElement>(null);
   const dissolveRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef(0);
   const fontReady = useCallback(() => setLoaded((value) => Math.max(value, 2)), []);
   const cloudReady = useCallback(() => setLoaded(3), []);
   const [mountedAt] = useState(() => performance.now());
+  const markWritten = useCallback(() => setWritten(true), []);
 
   function enter() {
     music.start();
+    setLeaving(true);
+    window.setTimeout(() => setLeaving(false), 1400);
     const hint = hintRef.current;
     const canvas = dissolveRef.current;
     const context = canvas?.getContext("2d");
@@ -53,7 +61,7 @@ export default function Hero({ opening, onEnter }: { opening: boolean; onEnter: 
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.scale(ratio, ratio);
-      context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
       context.fontStretch = "extra-expanded";
       context.letterSpacing = style.letterSpacing;
       context.textAlign = "center";
@@ -85,13 +93,19 @@ export default function Hero({ opening, onEnter }: { opening: boolean; onEnter: 
 
   useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
+  // The name is written first; the underline under it is the loading bar.
   useEffect(() => {
     if (!opening) return undefined;
-    if (loaded < 3) return undefined;
-    const remaining = reduced ? 0 : Math.max(150, 360 - (performance.now() - mountedAt));
-    const timeout = window.setTimeout(() => setReady(true), remaining);
+    // Normally the last stroke's animationend marks it written; this is only a fallback.
+    const timeout = window.setTimeout(() => setWritten(true), reduced ? 0 : Math.max(0, INK_MS + 1200 - (performance.now() - mountedAt)));
     return () => window.clearTimeout(timeout);
-  }, [opening, loaded, mountedAt, reduced]);
+  }, [opening, mountedAt, reduced]);
+
+  useEffect(() => {
+    if (!opening || !written || loaded < 3) return undefined;
+    const timeout = window.setTimeout(() => setReady(true), reduced ? 0 : 520);
+    return () => window.clearTimeout(timeout);
+  }, [opening, written, loaded, reduced]);
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-title" data-assembled={!opening || undefined}>
@@ -102,20 +116,24 @@ export default function Hero({ opening, onEnter }: { opening: boolean; onEnter: 
 
       <div className="hero-hud" aria-hidden={opening || undefined} data-sketch={!opening ? "on" : ""}>
         <span className="mono hero-role">{t.hero.role}<SketchUnderline className="hero-role-line" delay={600} /><DoodleDrone className="hero-role-drone" delay={1100} /></span>
-        <a className="mono hero-scroll" href="#payload" tabIndex={opening ? -1 : undefined}><span className="scroll-tick" aria-hidden="true" />{t.hero.scroll}</a>
+        <a className="mono hero-scroll" href="#payload" tabIndex={opening ? -1 : undefined}><SketchArrowDown className="scroll-arrow" delay={1500} />{t.hero.scroll}</a>
       </div>
 
       {opening && (
         <div className="opening" data-ready={ready || undefined}>
           {ready ? (
             <button className="opening-entry" type="button" aria-label={t.opening.enter} onClick={enter}>
-              <span ref={hintRef} className="opening-entry-hint" lang="en" aria-hidden="true">Press to enter</span>
+              <span className="opening-entry-mark">
+                <span ref={hintRef} className="opening-entry-hint" lang="en" aria-hidden="true">Press to enter</span>
+                <SketchCircle className="opening-entry-ring" delay={120} />
+              </span>
             </button>
           ) : (
-            <progress className="opening-progress" max={3} value={loaded} aria-label={t.opening.loading} />
+            <progress className="sr-only" max={3} value={loaded} aria-label={t.opening.loading} />
           )}
         </div>
       )}
+      {(opening || leaving) && <OpeningInk progress={written ? loaded / 3 : 0} leaving={!opening} onWritten={markWritten} />}
     </section>
   );
 }

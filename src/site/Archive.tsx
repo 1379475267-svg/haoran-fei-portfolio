@@ -1,10 +1,11 @@
-import { ArrowUpRight } from "lucide-react";
+import { InkArrowUpRight, InkMinus, InkPlus } from "./InkIcon";
 import { useMemo, useState } from "react";
 import { projectCategories, projects, type Project } from "../data/profile";
 import { categoryLabel, getProjectLanguage } from "../v3/V3Language";
 import { useCopy, useReveal } from "./hooks";
 import SectionTag from "./SectionTag";
-import { SketchUnderline } from "./Sketch";
+import { keepInPlace } from "./smooth";
+import { DoodleClip, SketchCircle, SketchUnderline } from "./Sketch";
 
 const rel = (url?: string) => (!url ? "" : url.startsWith("/") ? `.${url}` : url);
 
@@ -44,11 +45,11 @@ export default function Archive() {
   const previewSrc = rel(preview?.coverPoster || preview?.coverImage);
 
   return (
-    <section className="archive" id="archive" ref={ref} data-in={seen || undefined} aria-labelledby="archive-title">
+    <section className="archive" id="archive" ref={ref} data-in={seen || undefined} data-sketch={seen ? "on" : ""} aria-labelledby="archive-title">
       <header className="archive-head">
         <SectionTag n="05">{l.kicker}</SectionTag>
-        <h2 id="archive-title" className="archive-title" data-par="0.05">{l.title}</h2>
-        <p className="archive-lead mono">{list.length} {l.count}</p>
+        <h2 id="archive-title" className="archive-title" data-par="0.05">{l.title}<DoodleClip className="archive-clip" delay={300} /></h2>
+        <p className="archive-lead mono"><span className="archive-count">{list.length}<SketchCircle key={`${filter}-${list.length}`} className="archive-count-ring" /></span> {l.count}</p>
       </header>
 
       <div className="archive-filters mono" role="group" aria-label="Filter">
@@ -70,12 +71,12 @@ export default function Archive() {
               <li key={p.id} data-open={isOpen || undefined} style={{ ["--i" as string]: index }}
                 onPointerEnter={() => setHover(p.id)} onPointerLeave={() => setHover(null)}>
                 <button type="button" className="row" aria-expanded={isOpen} aria-controls={`arch-${p.id}`}
-                  onClick={() => setOpen(isOpen ? null : p.id)}
+                  onClick={(event) => { const row = event.currentTarget; keepInPlace(row, () => setOpen(isOpen ? null : p.id)); }}
                   onFocus={() => setHover(p.id)} onBlur={() => setHover(null)}>
                   <span className="mono num">{String(index + 1).padStart(2, "0")}</span>
                   <strong>{p.title}{isOpen && <SketchUnderline className="archive-underline" />}</strong>
                   <span className="mono cat">{categoryLabel[p.category]?.[lang] ?? p.category}</span>
-                  <span className="mono plus" aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                  <span className="mono plus" aria-hidden="true">{isOpen ? <InkMinus /> : <InkPlus />}</span>
                 </button>
                 <div className="detail" id={`arch-${p.id}`} hidden={!isOpen}>
                   {isOpen && cover && (
@@ -86,9 +87,9 @@ export default function Archive() {
                   <ul className="stack mono">{p.tech.map((x) => <li key={x}>{x}</li>)}</ul>
                   {p.status && <p className="mono state">{p.status}</p>}
                   <div className="links mono">
-                    {main && <a href={main} target="_blank" rel="noopener noreferrer">{p.downloadPage ? l.download : l.live}<ArrowUpRight aria-hidden="true" /></a>}
-                    {p.github ? <a href={p.github} target="_blank" rel="noopener noreferrer">{l.code}<ArrowUpRight aria-hidden="true" /></a> : <span className="muted">{l.private}</span>}
-                    {p.recognition && <a href={p.recognition.url} target="_blank" rel="noopener noreferrer">{l.featured} {p.recognition.name}<ArrowUpRight aria-hidden="true" /></a>}
+                    {main && <a href={main} target="_blank" rel="noopener noreferrer">{p.downloadPage ? l.download : l.live}<InkArrowUpRight /></a>}
+                    {p.github ? <a href={p.github} target="_blank" rel="noopener noreferrer">{l.code}<InkArrowUpRight /></a> : <span className="muted">{l.private}</span>}
+                    {p.recognition && <a href={p.recognition.url} target="_blank" rel="noopener noreferrer">{l.featured} {p.recognition.name}<InkArrowUpRight /></a>}
                   </div>
                 </div>
               </li>

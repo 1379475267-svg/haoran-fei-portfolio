@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { thoughts } from "../v3/thoughts";
 import { emphasizeThought } from "../v3/emphasizeThought";
 import { useCopy, useReveal } from "./hooks";
+import { InkMinus, InkPlus } from "./InkIcon";
+import { keepInPlace, revealIfHidden } from "./smooth";
 import { DoodlePencil, SketchArrow, SketchUnderline } from "./Sketch";
 import SectionTag from "./SectionTag";
 
@@ -38,8 +40,8 @@ export default function Notes() {
               <h3>{tr.title}</h3>
               <p className="note-desc">{tr.description}</p>
               <button type="button" className="note-toggle mono" aria-expanded={isOpen} aria-controls={`note-${entry.id}`}
-                onClick={() => setOpen(isOpen ? null : entry.id)}>
-                {isOpen ? t.notes.close : t.notes.open}<span aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                onClick={(event) => { const btn = event.currentTarget; keepInPlace(btn, () => setOpen(isOpen ? null : entry.id)); }}>
+                {isOpen ? t.notes.close : t.notes.open}<span className="note-glyph" aria-hidden="true">{isOpen ? <InkMinus /> : <InkPlus />}</span>
                 {!isOpen && <SketchArrow className="note-arrow" delay={900} />}
               </button>
               <div className="note-body" id={`note-${entry.id}`} hidden={!isOpen}>
@@ -48,6 +50,15 @@ export default function Notes() {
                     {emphasizeThought(paragraph, lang)}
                   </p>
                 ))}
+                {/* Long notes: close from the end and land back at the note's start. */}
+                <button type="button" className="note-end mono" aria-controls={`note-${entry.id}`}
+                  onClick={(event) => {
+                    const note = event.currentTarget.closest("article") as HTMLElement | null;
+                    setOpen(null);
+                    requestAnimationFrame(() => revealIfHidden(note));
+                  }}>
+                  {t.notes.close}<SketchArrow className="note-end-arrow" />
+                </button>
               </div>
             </article>
           );

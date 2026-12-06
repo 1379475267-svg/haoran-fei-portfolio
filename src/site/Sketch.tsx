@@ -99,3 +99,32 @@ export function SketchArrowLong({ className = "", style, delay }: Props) {
     </svg>
   );
 }
+
+export function DoodleClip({ className = "", style, delay }: Props) {
+  // A paperclip, slightly crooked.
+  return (
+    <svg className={`sketch doodle ${className}`} viewBox="0 0 24 48" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M15.6 14.4L15.8 35.4C15.8 39.4 13.6 41.6 11.2 41.6C8.6 41.6 6.6 39.4 6.6 35.6L6.4 9.8C6.4 5.6 9 3.4 12.2 3.4C15.6 3.4 18.4 5.8 18.4 10L18.6 37.6C18.6 43 15.4 45.8 11.4 45.8C7.2 45.8 3.6 43 3.6 37.4L3.4 16" />
+    </svg>
+  );
+}
+
+export function DoodleLens({ className = "", style, delay }: Props) {
+  // A magnifying glass with a little glint.
+  return (
+    <svg className={`sketch doodle ${className}`} viewBox="0 0 40 40" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M17.4 4.6C25 4.2 30.4 10 30 17C29.6 24.2 23.6 29.4 16.6 29C9.6 28.6 4.4 22.6 4.8 15.8C5.2 9.4 10.4 4.8 18.6 5.4" />
+      <path pathLength={1} d="M26.6 26.2L36.4 36.2" />
+      <path pathLength={1} d="M11 13.4C12 10.8 14 9.4 16.6 9" />
+    </svg>
+  );
+}
+
+export function SketchArrowDown({ className = "", style, delay }: Props) {
+  return (
+    <svg className={`sketch sketch-arrow-down ${className}`} viewBox="0 0 20 40" style={vars(delay, style)} aria-hidden="true">
+      <path pathLength={1} d="M10.4 3C9.2 12 11.2 24 9.8 35.6" />
+      <path pathLength={1} d="M4 28.4C6.6 30.6 8.2 32.8 9.8 36.4C11.8 33 13.6 30.8 16.4 28.8" />
+    </svg>
+  );
+}

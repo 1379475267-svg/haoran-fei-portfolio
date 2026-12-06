@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MutableRefObject } from "react";
+import { INK_PAD, INK_SKEW, TWO_LINE_QUERY, inkLayout } from "./OpeningInk";
 
 interface Props {
   assembled: boolean;
@@ -22,33 +23,40 @@ function rand(seed: number) {
   return x - Math.floor(x);
 }
 
-/** Builds the HAORAN FEI point cloud from rendered glyphs plus a receding floor grid. */
+/**
+ * Builds the HAORAN FEI point cloud plus a receding floor grid. The name is not a typeface:
+ * particles settle along the same hand-written strokes the opening draws in ink, at the same
+ * place and size (see `.opening-ink`), so the ink name turns into a dotted one.
+ */
 function buildCloud(width: number, height: number) {
   const compact = width < 760;
-  const lines = compact ? ["HAORAN", "FEI"] : ["HAORAN FEI"];
   const off = document.createElement("canvas");
   off.width = Math.ceil(width);
   off.height = Math.ceil(height);
   const g = off.getContext("2d", { willReadFrequently: true });
   if (!g) return null;
-  const setFont = (size: number) => {
-    g.font = `900 ${size}px ${FONT_FAMILY}`;
-    (g as CanvasRenderingContext2D & { fontStretch?: string }).fontStretch = "expanded";
-  };
-  setFont(100);
-  const widest = Math.max(...lines.map((line) => g.measureText(line).width));
-  const lineFactor = compact ? 1.12 : 0.86;
-  let size = (width * (compact ? 0.84 : 0.78) / widest) * 100;
-  size = Math.min(size, (height * (compact ? 0.34 : 0.25)) / (lines.length * lineFactor));
-  setFont(size);
-  g.fillStyle = "#fff";
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  const blockHeight = size * lineFactor * lines.length;
+  const twoLines = window.matchMedia(TWO_LINE_QUERY).matches;
+  const ink = inkLayout(twoLines);
+  const inkWidth = twoLines ? width * 0.86 : Math.min(width * 0.84, 992);
+  const scale = inkWidth / (ink.width + INK_PAD * 2);
   const centerY = height * (compact ? 0.35 : 0.34);
-  lines.forEach((line, index) => {
-    g.fillText(line, width / 2, centerY - blockHeight / 2 + size * lineFactor * (index + 0.5));
-  });
+  const left = (width - inkWidth) / 2 + INK_PAD * scale;
+  const top = centerY - (ink.height * scale) / 2;
+  const skew = Math.tan((INK_SKEW * Math.PI) / 180);
+  g.strokeStyle = "#fff";
+  g.lineCap = "round";
+  g.lineJoin = "round";
+  g.lineWidth = compact ? 9 : 8.5;
+  for (const stroke of ink.strokes) {
+    g.setTransform(scale, 0, 0, scale, left, top);
+    g.translate(stroke.x + 6, stroke.y);
+    g.transform(1, 0, skew, 1, 0, 0);
+    g.stroke(new Path2D(stroke.d));
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // FEI is gold: right of the gap between the words, or the second line on phones.
+  const firstEnd = Math.max(...ink.strokes.filter((s) => !s.second).map((s) => s.x)) + 60;
+  const isGold = (x: number, y: number) => (twoLines ? y > top + 101 * scale : x > left + (firstEnd + 6) * scale);
   const data = g.getImageData(0, 0, off.width, off.height).data;
   const sample = (step: number) => {
     const points: number[] = [];
@@ -62,8 +70,8 @@ function buildCloud(width: number, height: number) {
     }
     return points;
   };
-  const target = compact ? 6100 : 5600;
-  const baseStep = compact ? 1.8 : 3;
+  const target = compact ? 3600 : 4400;
+  const baseStep = compact ? 1.5 : 2.2;
   let step = baseStep;
   let glyph = sample(step);
   const ratio = Math.sqrt(glyph.length / 2 / target);
@@ -95,10 +103,8 @@ function buildCloud(width: number, height: number) {
     cloud.tx[i] = x; cloud.ty[i] = y; cloud.tz[i] = (rand(i + 3) - 0.5) * 46;
     cloud.left = Math.min(cloud.left, x); cloud.right = Math.max(cloud.right, x);
   }
-  const fullW = g.measureText("HAORAN FEI").width;
-  const splitX = (width / 2 - fullW / 2) + g.measureText("HAORAN ").width - width / 2;
   for (let n = 0; n < textCount; n += 1) {
-    cloud.gold[n] = compact ? (glyph[n * 2 + 1] > centerY ? 1 : 0) : (cloud.tx[n] > splitX ? 1 : 0);
+    cloud.gold[n] = isGold(glyph[n * 2], glyph[n * 2 + 1]) ? 1 : 0;
   }
   const span = Math.max(1, cloud.right - cloud.left);
   const rowCount = compact ? 16 : 24;

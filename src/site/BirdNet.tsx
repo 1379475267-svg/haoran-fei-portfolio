@@ -1,8 +1,8 @@
-import { ArrowUpRight, GitMerge } from "lucide-react";
+import { InkArrowUpRight, InkMerge } from "./InkIcon";
 import { links } from "./copy";
 import { useCopy, useReveal } from "./hooks";
 import SectionTag from "./SectionTag";
-import { DoodleBird, SketchCircle } from "./Sketch";
+import { DoodleBird, DoodleSpark, SketchCircle } from "./Sketch";
 
 export default function BirdNet() {
   const { t, lang } = useCopy();
@@ -19,13 +19,13 @@ export default function BirdNet() {
           <h2 id="birdnet-title" className="birdnet-title" data-par="0.05">{b.title}<DoodleBird className="birdnet-bird" delay={500} /></h2>
           <p className="birdnet-body">{b.body}</p>
           <p className="birdnet-links mono">
-            <a href={links.birdnetSite} target="_blank" rel="noopener noreferrer">{b.website}<ArrowUpRight aria-hidden="true" /></a>
+            <a href={links.birdnetSite} target="_blank" rel="noopener noreferrer">{b.website}<InkArrowUpRight /></a>
             <span>{b.attribution} <a href="./brand/birdnet/NOTICE.txt" target="_blank" rel="noopener noreferrer">{b.credits}</a></span>
           </p>
         </div>
 
         <article className="birdnet-card" aria-label="BirdNET-Analyzer PR #1005">
-          <header className="mono"><span>BirdNET-Analyzer</span><span className="merged"><GitMerge aria-hidden="true" />{b.merged}</span></header>
+          <header className="mono"><span>BirdNET-Analyzer</span><span className="merged"><InkMerge />{b.merged}</span></header>
           <div className="birdnet-number" aria-label={`14 ${b.count}`}><div className="bn-clip"><span>14</span></div><SketchCircle className="birdnet-ring" delay={1100} /></div>
           <p className="mono">{b.count}</p>
           <div className="spectro" aria-hidden="true">
@@ -36,9 +36,13 @@ export default function BirdNet() {
           <dl className="mono">
             <div><dt>{b.date}</dt><dd><time dateTime="2026-10-12">2026.10.12</time></dd></div>
             <div><dt>PR</dt><dd>#1005</dd></div>
+            <div className="bn-release"><dt>{b.released}</dt><dd><time dateTime="2026-12-02">2026.12.02</time><DoodleSpark className="bn-release-spark" delay={1500} /></dd></div>
           </dl>
           <a className="pill-link mono" href={links.birdnetPr} target="_blank" rel="noopener noreferrer">
-            {b.link}<ArrowUpRight aria-hidden="true" />
+            {b.link}<InkArrowUpRight />
+          </a>
+          <a className="pill-link mono" href={links.birdnetRelease} target="_blank" rel="noopener noreferrer">
+            {b.release}<InkArrowUpRight />
           </a>
         </article>
       </div>
