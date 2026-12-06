@@ -644,3 +644,41 @@ body { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; text-renderi
 .bn-release-spark { position: absolute; right: -1.15rem; top: -0.55rem; width: 0.9rem; height: 0.9rem; color: var(--laser); stroke-width: 2; }
 .birdnet-card .pill-link + .pill-link { margin-top: -0.4rem; }
 .birdnet-card header .merged { white-space: nowrap; }
+
+/* ---- More hand-drawn marks (round 3) ---- */
+:root {
+  --hand-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M2.6 27.4C2 19.6 3 10.6 2.8 3.4C10.4 2.4 19.2 3.2 27.6 2.6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M4.6 12C4.4 9 4.8 6.6 5 4.8C7.6 4.6 10 4.8 12.4 4.6' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E");
+  --hand-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250' preserveAspectRatio='none'%3E%3Cpath d='M3 4C90 2.4 210 5 397 3.2C398.4 80 396.6 170 397.6 246.4C280 248 140 245.6 2.6 247.2C1.6 170 3.6 80 3 4Z' fill='none' stroke='rgba(242,239,233,0.34)' stroke-width='1.2' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M6 2C120 4.6 260 1.6 395 5.6C396 90 399 160 395.6 244.2C260 246.4 120 249 4.4 245C3.8 160 1.4 90 6 2' fill='none' stroke='rgba(242,239,233,0.16)' stroke-width='1' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E");
+  --hand-frame-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250' preserveAspectRatio='none'%3E%3Cpath d='M3 4C90 2.4 210 5 397 3.2C398.4 80 396.6 170 397.6 246.4C280 248 140 245.6 2.6 247.2C1.6 170 3.6 80 3 4Z' fill='none' stroke='rgba(212,180,108,0.5)' stroke-width='1.2' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M6 2C120 4.6 260 1.6 395 5.6C396 90 399 160 395.6 244.2C260 246.4 120 249 4.4 245C3.8 160 1.4 90 6 2' fill='none' stroke='rgba(212,180,108,0.24)' stroke-width='1' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E");
+  --hand-frame-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250' preserveAspectRatio='none'%3E%3Cpath d='M3 4C90 2.4 210 5 397 3.2C398.4 80 396.6 170 397.6 246.4C280 248 140 245.6 2.6 247.2C1.6 170 3.6 80 3 4Z' fill='none' stroke='rgba(20,19,15,0.62)' stroke-width='1.2' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M6 2C120 4.6 260 1.6 395 5.6C396 90 399 160 395.6 244.2C260 246.4 120 249 4.4 245C3.8 160 1.4 90 6 2' fill='none' stroke='rgba(20,19,15,0.34)' stroke-width='1' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E");
+  --hand-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.6C30 2.4 60 4.2 95 3S160 2.2 199 3.4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --paper-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14V7C60 4 120 9 200 6S330 3 420 7 560 10 650 6 800 3 900 7 1060 9 1200 5V14Z'/%3E%3C/svg%3E");
+  --paper-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0V7C80 10 150 5 240 8S380 11 470 6 620 3 720 8 880 10 980 6 1120 4 1200 8V0Z'/%3E%3C/svg%3E");
+}
+/* Viewfinder corners: inked ticks instead of ruled L-brackets. */
+.bracket { width: 30px; height: 30px; border-width: 0 !important; background: var(--laser);
+  -webkit-mask: var(--hand-corner) center / 100% 100% no-repeat; mask: var(--hand-corner) center / 100% 100% no-repeat; }
+.bracket.tr { transform: scaleX(-1); } .bracket.bl { transform: scaleY(-1); } .bracket.br { transform: scale(-1); }
+/* Media frames get a sketched double outline instead of a ruled border. */
+.sense-frame, .archive-preview { border-color: transparent; }
+.sense-frame::after, .archive-preview::after, .kit-stage::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: var(--hand-frame) center / 100% 100% no-repeat; }
+.kit-stage::after { background-image: var(--hand-frame-gold); }
+/* Status dots: a blot of ink rather than a perfect circle. */
+.status i { border-radius: 58% 42% 63% 37% / 44% 61% 39% 56%; rotate: -14deg; }
+/* Build log: progress drawn as an ink line. */
+.build-log-bar { height: 6px; -webkit-mask: var(--hand-bar) center / 100% 100% no-repeat; mask: var(--hand-bar) center / 100% 100% no-repeat; }
+/* Paper sections: torn, hand-cut top and bottom edges. */
+.notes, .birdnet { border-top: 0;
+  -webkit-mask: var(--paper-top) left top / max(100%, 1200px) 14px no-repeat, linear-gradient(#000 0 0) left 13px / 100% calc(100% - 26px) no-repeat, var(--paper-bottom) left bottom / max(100%, 1200px) 14px no-repeat;
+  mask: var(--paper-top) left top / max(100%, 1200px) 14px no-repeat, linear-gradient(#000 0 0) left 13px / 100% calc(100% - 26px) no-repeat, var(--paper-bottom) left bottom / max(100%, 1200px) 14px no-repeat; }
+/* Field kit legend: a hand-drawn arrow points at the item under the lens. */
+.kit-spread .kit-legend button { position: relative; }
+.kit-pointer { position: absolute; right: 0.2rem; top: 50%; width: 1.8rem; height: 0.95rem; translate: 0 -50%; scale: -1 1; color: var(--laser); stroke-width: 2.4; }
+.kit-pointer path { animation-duration: 420ms; }
+@media (max-width: 860px) { .kit-pointer { display: none; } }
+/* BirdNET card: taped onto the page, with a pencilled outline slightly off-register. */
+.birdnet-card { isolation: isolate; border-color: transparent; border-radius: 6px 3px 7px 2px / 3px 7px 2px 6px; }
+.birdnet-card::before { content: ""; position: absolute; inset: -9px -6px -7px -10px; z-index: -1; pointer-events: none; rotate: -0.6deg;
+  background: var(--hand-frame-ink) center / 100% 100% no-repeat; }
+.birdnet-card .card-tape { top: -0.7rem; left: auto; right: 1.6rem; width: 4.6rem; transform: rotate(6deg); }

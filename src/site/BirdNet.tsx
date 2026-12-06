@@ -25,6 +25,7 @@ export default function BirdNet() {
         </div>
 
         <article className="birdnet-card" aria-label="BirdNET-Analyzer PR #1005">
+          <span className="pv-tape card-tape" aria-hidden="true" />
           <header className="mono"><span>BirdNET-Analyzer</span><span className="merged"><InkMerge />{b.merged}</span></header>
           <div className="birdnet-number" aria-label={`14 ${b.count}`}><div className="bn-clip"><span>14</span></div><SketchCircle className="birdnet-ring" delay={1100} /></div>
           <p className="mono">{b.count}</p>

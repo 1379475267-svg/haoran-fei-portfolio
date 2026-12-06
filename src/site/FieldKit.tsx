@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import { useCopy, useReveal } from "./hooks";
 import { revealIfHidden } from "./smooth";
-import { SketchCircle, DoodleLens } from "./Sketch";
+import { SketchArrow, SketchCircle, DoodleLens } from "./Sketch";
 
 import "./FieldKit.css";
 import SectionTag from "./SectionTag";
@@ -157,6 +157,7 @@ export default function FieldKit() {
                   toggleLens({ x: item.x, y: item.y, itemId: item.id });
                   if (picking) requestAnimationFrame(() => revealIfHidden(stageRef.current));
                 }}>
+                {active === item.id && <SketchArrow key={item.id} className="kit-pointer" />}
                 <span className="kit-code">{item.code}</span>
                 <strong>{item.name}</strong>
                 {item.note && <small>{item.note}</small>}
